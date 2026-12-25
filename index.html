@@ -1,18 +1,31 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ProVia MPU — Verwaltungsportal & Klienten-App</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-[#0F4C81]/15 selection:text-[#0F4C81]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPU Nordstern Demo</title>
+<meta name="claude:search" content="Interaktive Produktdemo einer MPU-Beratungsplattform in Navy und Gold: öffentliche Website mit MPU-Check, Verwaltungsportal mit Akten, Terminen, Abstinenz, Behörden, Rechnungen, CMS, SEO und Social Media, eine Klienten-App im Handyrahmen und ein Kanzlei-Portal. Aktionen in einer Ansicht erscheinen live in den anderen. Deutsch und Türkisch umschaltbar; alle Daten sind Beispiele.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css?v=7">
+</head>
+<body class="v-live">
+<header id="bar"><div class="brand"><b>MPU <span>NORDSTERN</span></b></div></header>
+<div id="stage">
+  <section id="site" aria-label="Website"></section>
+  <div id="ops">
+    <div id="admin" aria-label="Verwaltungsportal"></div>
+    <section id="appside" aria-label="Klienten-App"></section>
+  </div>
+  <section id="kanzlei" aria-label="Kanzlei-Portal"></section>
+</div>
+<div id="modal"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="js/core.js?v=7"></script>
+<script src="js/site.js?v=7"></script>
+<script src="js/admin.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
+<script src="js/main.js?v=7"></script>
+</body>
 </html>
