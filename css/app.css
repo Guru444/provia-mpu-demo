@@ -588,3 +588,6 @@ body.v-live #toasts{right:auto;left:90px}
   body.v-live .side nav button{padding:10px 12px;width:auto}
 }
 @media(max-width:480px){.wnav .act .btn.gold{padding:7px 10px;font-size:12px}.wlogo svg{width:38px;height:38px}}
+#tabs button{flex:none}
+@media(max-width:1320px){.livepill,.resetbtn span{display:none}}
+@media(max-width:1120px){#tabs button span{display:none}#bar .brand small{display:none}}
