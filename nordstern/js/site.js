@@ -99,7 +99,6 @@ function renderSite() {
       <h1>${T('Finde zurück', 'Rotanı yeniden')}<em>${T('auf deinen Kurs.', 'bul.')}</em></h1>
       <p class="lead">${T('Der Führerschein ist weg und du weißt nicht, wie es weitergeht? Mit persönlicher Beratung, einem strukturierten Vorbereitungsplan und digitaler Begleitung findest du Orientierung für deinen Neustart.', 'Ehliyetin alındı ve nasıl devam edeceğini bilmiyor musun? Kişisel danışmanlık, düzenli bir hazırlık planı ve dijital destekle yeni başlangıcın için yön bul.')}</p>
       <div class="ctas"><button class="btn gold" data-act="checkOpen">${T('MPU-Check starten', 'MPU-Check başlat')}</button><button class="btn ghost" data-act="scrollTo" data-id="w-app">${T('Nordstern App entdecken', 'Nordstern App\'i keşfet')}</button></div>
-      ${vidById('b2') && vidById('b2').pub ? videoThumb(vidById('b2'), 'vhero') : ''}
       <div class="checks"><span>${ic('check', 'sm')} ${T('Unverbindlicher Einstieg', 'Bağlayıcı olmayan başlangıç')}</span><span>${ic('check', 'sm')} ${T('Online & persönlich', 'Online ve yüz yüze')}</span><span>${ic('check', 'sm')} ${T('3 Standorte · 5 Sprachen', '3 şube · 5 dil')}</span></div>
     </div>
   </section>
