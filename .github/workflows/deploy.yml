@@ -1,4 +1,4 @@
-name: Deploy MPU Nordstern Demo to GitHub Pages
+name: Deploy Dein MPU Demo to GitHub Pages
 
 on:
   push:
