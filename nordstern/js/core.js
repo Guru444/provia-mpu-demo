@@ -329,6 +329,7 @@ ACT.closeModal = closeModal;
 
 /* ---------- Videos ---------- */
 const vids = c => S.posts.filter(p => p.pub && p.media && (!c || ((!p.reason || p.reason === c.reason) && p.placement !== 'abst')));
+document.addEventListener('play', e => document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
 const cardVid = p => p.video && S.posts.find(x => x.id === p.video && x.pub && x.media);
 const vlang = p => p.nolang ? '' : ' · ' + T('Deutsch', 'Almanca');
 const vidById = id => S.posts.find(p => p.id === id && p.media);
