@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dein MPU · NEXERIOS Vertriebsdemo</title>
-<meta name="description" content="Unverbindliche interaktive NEXERIOS Vertriebsdemo: Beispielmarke Dein MPU. Alle Daten, Vorgänge und Store-Ansichten sind simuliert.">
+<title>Muster MPU · NEXERIOS Vertriebsdemo</title>
+<meta name="description" content="Unverbindliche interaktive NEXERIOS Vertriebsdemo: Beispielmarke Muster MPU. Alle Daten, Vorgänge und Store-Ansichten sind simuliert.">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'">
 <style>
@@ -630,7 +630,7 @@ body.v-live #toasts{right:auto;left:90px}
 </style>
 </head>
 <body class="v-site">
-<header id="bar"><div class="brand"><b>DEIN <span>MPU</span></b></div></header>
+<header id="bar"><div class="brand"><b>MUSTER <span>MPU</span></b></div></header>
 <div id="demo-notice">NEXERIOS · Unverbindliche Demo · Fiktive Daten · Keine echten Übermittlungen</div>
 <div id="stage">
   <section id="site" aria-label="Website"></section>
@@ -647,7 +647,7 @@ body.v-live #toasts{right:auto;left:90px}
 const OFFLINE_MEDIA = {"media/mpu-ablauf.mp4": "media/mpu-ablauf.mp4", "media/dein-mpu-app.mp4": "media/dein-mpu-app.mp4", "media/mpu-ablauf-poster.jpg": "media/mpu-ablauf-poster.jpg", "media/dein-mpu-app-poster.jpg": "media/dein-mpu-app-poster.jpg"};
 </script>
 <script>
-/* Dein MPU – Demo: gemeinsamer Zustand, Icons, Hilfsfunktionen */
+/* Muster MPU – Demo: gemeinsamer Zustand, Icons, Hilfsfunktionen */
 var S, ACT = {};
 const T = (de, tr) => (S && S.lang === 'tr' ? tr : de);
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -728,7 +728,7 @@ const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="
 /* Pusula logosu (Kompassrose) */
 function logo(size = 44, dark = false) {
   const bg = dark ? '#c6a15b' : '#0c1c2e', fg = dark ? '#0c1c2e' : '#e3c98f';
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="Dein MPU (Demo)"><rect x="7" y="7" width="86" height="86" rx="22" fill="${bg}"/><path d="M29 70V33h19c15 0 26 9 26 19S63 71 48 71H29" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/><path d="m43 52 9 9 19-23" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="Muster MPU (Demo)"><rect x="7" y="7" width="86" height="86" rx="22" fill="${bg}"/><path d="M27 71V31l23 26 23-26v40" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 /* ---------------- Demo-Daten (alle Beispieldaten) ---------------- */
@@ -893,14 +893,14 @@ function seed() {
       { no: 'RE-2027-0012', cid: 'c4', de: 'Kompakt · Rate 1/3', amt: 296.67, date: '07.01.2027', due: '21.01.2027', st: 'paid' }
     ],
     tpls: {
-      t1: { de: 'Akteneinsicht bei der Führerscheinstelle', tr: 'Ehliyet dairesinden dosya talebi', body: '{STANDORT_ADRESSE}\n\nAn: {BEHOERDE}\n\nAkteneinsicht – Fahrerlaubnisangelegenheit {KUNDE_NAME}, geb. {KUNDE_GEBURTSDATUM}\n\nSehr geehrte Damen und Herren,\n\nin der oben genannten Angelegenheit beantragen wir im Auftrag unseres Klienten Einsicht in die Fahrerlaubnisakte. Die unterzeichnete Vollmacht liegt bei.\n\nWir bitten um Übersendung einer Kopie an {STANDORT_EMAIL} unter dem Aktenzeichen {AKTENZEICHEN}.\n\nMit freundlichen Grüßen\n{BERATER_NAME}\nDein MPU' },
-      t2: { de: 'Terminbestätigung', tr: 'Randevu onayı', body: 'Hallo {KUNDE_VORNAME},\n\nIhr Termin „{TERMIN_TITEL}" ist bestätigt: {TERMIN_DATUM} um {TERMIN_ZEIT} Uhr.\n\nDen Videolink finden Sie 15 Minuten vorher in der Dein MPU App.\n\nBis bald\n{BERATER_NAME}' },
-      t3: { de: 'Erinnerung Haaranalyse (7 Tage vorher)', tr: 'Saç analizi hatırlatması (7 gün önce)', body: 'Hallo {KUNDE_VORNAME},\n\nin 7 Tagen steht Ihre nächste Haaranalyse an. Bitte vereinbaren Sie den Termin direkt beim Labor und laden Sie den Befund anschließend in der App hoch.\n\nIhr Team von Dein MPU' }
+      t1: { de: 'Akteneinsicht bei der Führerscheinstelle', tr: 'Ehliyet dairesinden dosya talebi', body: '{STANDORT_ADRESSE}\n\nAn: {BEHOERDE}\n\nAkteneinsicht – Fahrerlaubnisangelegenheit {KUNDE_NAME}, geb. {KUNDE_GEBURTSDATUM}\n\nSehr geehrte Damen und Herren,\n\nin der oben genannten Angelegenheit beantragen wir im Auftrag unseres Klienten Einsicht in die Fahrerlaubnisakte. Die unterzeichnete Vollmacht liegt bei.\n\nWir bitten um Übersendung einer Kopie an {STANDORT_EMAIL} unter dem Aktenzeichen {AKTENZEICHEN}.\n\nMit freundlichen Grüßen\n{BERATER_NAME}\nMuster MPU' },
+      t2: { de: 'Terminbestätigung', tr: 'Randevu onayı', body: 'Hallo {KUNDE_VORNAME},\n\nIhr Termin „{TERMIN_TITEL}" ist bestätigt: {TERMIN_DATUM} um {TERMIN_ZEIT} Uhr.\n\nDen Videolink finden Sie 15 Minuten vorher in der Muster MPU App.\n\nBis bald\n{BERATER_NAME}' },
+      t3: { de: 'Erinnerung Haaranalyse (7 Tage vorher)', tr: 'Saç analizi hatırlatması (7 gün önce)', body: 'Hallo {KUNDE_VORNAME},\n\nin 7 Tagen steht Ihre nächste Haaranalyse an. Bitte vereinbaren Sie den Termin direkt beim Labor und laden Sie den Befund anschließend in der App hoch.\n\nIhr Team von Muster MPU' }
     },
     posts: [
       { id: 'b1', ty: 'blog', cat: 'Alkohol', de: 'MPU wegen Alkohol: Was die Begutachtungsstelle wirklich wissen will', tr: 'Alkol nedeniyle MPU: Değerlendirme merkezi gerçekte neyi bilmek ister', ex: 'Warum Promillewerte allein nichts erklären – und worauf es im Gespräch ankommt.', exTr: 'Promil değeri tek başına neden yeterli değil, görüşmede asıl ne önemli.', pub: true, langs: ['DE', 'TR', 'EN'], seo: 94, views: 4120, read: 7, c1: '#13283f', c2: '#a8803a' },
       { id: 'b2', ty: 'video', cat: 'Ablauf', de: 'So läuft eine MPU ab', tr: 'MPU nasıl işler?', ex: 'Medizin, Leistungstest, Gespräch: der Tag der Begutachtung Schritt für Schritt.', exTr: 'Tıbbi muayene, performans testi, görüşme: adım adım değerlendirme günü.', pub: true, langs: ['DE'], seo: 88, views: 2870, read: 2, duration: '1:20', media: OFFLINE_MEDIA["media/mpu-ablauf.mp4"], poster: OFFLINE_MEDIA["media/mpu-ablauf-poster.jpg"], c1: '#1c3753', c2: '#0c1c2e' },
-      { id: 'b-app-video', ty: 'video', cat: 'App', placement: 'app', de: 'Dein digitaler MPU-Begleiter', tr: 'Dijital MPU yol arkadaşın', ex: 'Fahrplan, Termine, Dokumente, Chat und Aufgaben: Entdecke die geplante Dein-MPU-App in 64 Sekunden.', exTr: 'Yol haritası, randevular, belgeler, sohbet ve görevler: planlanan Dein MPU uygulamasını 64 saniyede keşfet.', pub: true, langs: ['DE'], seo: 89, views: 0, read: 1, duration: '1:04', media: OFFLINE_MEDIA["media/dein-mpu-app.mp4"], poster: OFFLINE_MEDIA["media/dein-mpu-app-poster.jpg"], c1: '#1c3753', c2: '#0c1c2e' },
+      { id: 'b-app-video', ty: 'video', cat: 'App', placement: 'app', de: 'Dein digitaler MPU-Begleiter', tr: 'Dijital MPU yol arkadaşın', ex: 'Fahrplan, Termine, Dokumente, Chat und Aufgaben: Entdecke die geplante Muster-MPU-App in 64 Sekunden.', exTr: 'Yol haritası, randevular, belgeler, sohbet ve görevler: planlanan Muster MPU uygulamasını 64 saniyede keşfet.', pub: true, langs: ['DE'], seo: 89, views: 0, read: 1, duration: '1:04', media: OFFLINE_MEDIA["media/dein-mpu-app.mp4"], poster: OFFLINE_MEDIA["media/dein-mpu-app-poster.jpg"], c1: '#1c3753', c2: '#0c1c2e' },
       { id: 'b3', ty: 'blog', cat: 'Abstinenz', de: 'Haaranalyse oder Urinscreening? Der richtige Abstinenznachweis', tr: 'Saç analizi mi idrar testi mi? Doğru abstinans kanıtı', ex: 'Welche Nachweisform zu welcher Fragestellung passt und welche Fristen gelten.', exTr: 'Hangi kanıt hangi soru için uygun, hangi süreler geçerli.', pub: true, langs: ['DE', 'TR', 'EN', 'PL'], seo: 91, views: 3355, read: 6, c1: '#7a5a22', c2: '#c6a15b' },
       { id: 'b4', ty: 'blog', cat: 'Cannabis', de: 'Cannabis und Führerschein: Was seit der Legalisierung gilt', tr: 'Kenevir ve ehliyet: Yasallaşmadan sonra ne değişti', ex: 'Grenzwert, MPU-Anordnung und typische Missverständnisse – verständlich erklärt.', exTr: 'Sınır değer, MPU kararı ve sık yapılan hatalar.', pub: false, langs: ['DE'], seo: 72, views: 0, read: 5, c1: '#2d6aa8', c2: '#13283f' }
     ],
@@ -1019,7 +1019,7 @@ function skySvg() {
 function phoneMini(kind) {
   const c = cl('c1');
   const head = `<div style="height:26px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:4px 16px 0;font-size:10px;font-weight:600"><span>9:41</span><span>●●●</span></div>
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 12px 8px;background:#fff;border-bottom:1px solid #efeae1"><div style="display:flex;align-items:center;gap:5px">${logo(20)}<b style="font-size:9.5px;letter-spacing:.04em;color:#0c1c2e">DEIN <span style="color:#a8803a">MPU</span></b></div><span class="av g" style="width:20px;height:20px;font-size:9px">M</span></div>`;
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 12px 8px;background:#fff;border-bottom:1px solid #efeae1"><div style="display:flex;align-items:center;gap:5px">${logo(20)}<b style="font-size:9.5px;letter-spacing:.04em;color:#0c1c2e">MUSTER <span style="color:#a8803a">MPU</span></b></div><span class="av g" style="width:20px;height:20px;font-size:9px">M</span></div>`;
   if (kind === 1) return head + `<div style="padding:12px;font-size:10px">
     <b style="font-size:15px;color:#0c1c2e">${T('Hallo, Markus!', 'Merhaba Markus!')}</b><div style="color:#6b7482;margin-bottom:8px">${T('Dein persönlicher MPU-Bereich', 'Kişisel MPU alanın')}</div>
     <div style="background:#0c1c2e;color:#fff;border-radius:10px;padding:10px"><div style="font-size:7px;color:#e3c98f;letter-spacing:.12em;font-weight:700">${T('DEIN MPU-FAHRPLAN', 'MPU YOL HARİTAN')}</div><div style="font-family:var(--serif);font-size:16px;margin:4px 0 8px;line-height:1.1">${T('Schritt für Schritt zum Neustart.', 'Adım adım yeni başlangıca.')}</div><div class="bar" style="height:4px;background:rgba(255,255,255,.15)"><i style="width:38%"></i></div><div style="display:flex;justify-content:space-between;font-size:8px;margin-top:5px;color:#c7d1dc"><span>3 / 8</span><b style="color:#e3c98f">38 %</b></div></div>
@@ -1053,15 +1053,15 @@ function renderSite() {
     ['Wie lange dauert die Vorbereitung?', 'Hazırlık ne kadar sürer?', 'Das hängt vom Anlass ab. Im Erstgespräch erhalten Sie einen persönlichen Zeitplan.', 'Nedene bağlıdır. İlk görüşmede size özel bir zaman planı çıkarılır.'],
     ['Benötige ich immer Abstinenznachweise?', 'Her zaman abstinans kanıtı gerekir mi?', 'Nein. Ob und welche Nachweise nötig sind, klären wir individuell.', 'Hayır. Gerekip gerekmediğini ve hangisinin uygun olduğunu birlikte belirleriz.'],
     ['Kann ich mich online vorbereiten?', 'Online hazırlanabilir miyim?', 'Ja. Einzelgespräche finden vor Ort oder per Video statt; Aufgaben und Unterlagen laufen über die App.', 'Evet. Görüşmeler yüz yüze veya video ile yapılır; görevler ve belgeler uygulama üzerinden yürür.'],
-    ['Kann Dein MPU das Bestehen garantieren?', 'Dein MPU geçmeyi garanti eder mi?', 'Nein. Über die Fahreignung entscheidet unabhängig die Begutachtungsstelle. Wir begleiten ehrlich und strukturiert.', 'Hayır. Karar bağımsız değerlendirme merkezine aittir. Biz dürüst ve düzenli bir şekilde eşlik ederiz.']
+    ['Kann Muster MPU das Bestehen garantieren?', 'Muster MPU geçmeyi garanti eder mi?', 'Nein. Über die Fahreignung entscheidet unabhängig die Begutachtungsstelle. Wir begleiten ehrlich und strukturiert.', 'Hayır. Karar bağımsız değerlendirme merkezine aittir. Biz dürüst ve düzenli bir şekilde eşlik ederiz.']
   ];
   el.innerHTML = `
   <header class="wnav"><div class="in">
-    <div class="wlogo">${logo(50)}<div class="wm"><b>DEIN <span>MPU</span></b><small>${T('Digitale MPU-Vorbereitung', 'Dijital MPU hazırlığı')}</small></div></div>
+    <div class="wlogo">${logo(50)}<div class="wm"><b>MUSTER <span>MPU</span></b><small>${T('Digitale MPU-Vorbereitung', 'Dijital MPU hazırlığı')}</small></div></div>
     <nav>
       <a data-act="scrollTo" data-id="w-anl">${T('MPU-Anlässe', 'MPU nedenleri')}</a>
       <a data-act="scrollTo" data-id="w-ablauf">${T('Vorbereitung', 'Hazırlık')}</a>
-      <a data-act="scrollTo" data-id="w-app" class="on">${T('Dein MPU App', 'Dein MPU App')}</a>
+      <a data-act="scrollTo" data-id="w-app" class="on">${T('Muster MPU App', 'Muster MPU App')}</a>
       <a data-act="scrollTo" data-id="w-blog">${T('Ratgeber & Videos', 'Rehber ve videolar')}</a>
       <a data-act="scrollTo" data-id="w-loc">${T('Standorte', 'Şubeler')}</a>
       <a data-act="scrollTo" data-id="w-faq">FAQ</a>
@@ -1078,14 +1078,14 @@ function renderSite() {
       <div class="eyebrow">${T('Persönliche MPU-Vorbereitung', 'Kişisel MPU hazırlığı')}</div>
       <h1>${T('Finde zurück', 'Rotanı yeniden')}<em>${T('auf deinen Kurs.', 'bul.')}</em></h1>
       <p class="lead">${T('Der Führerschein ist weg und du weißt nicht, wie es weitergeht? Mit persönlicher Beratung, einem strukturierten Vorbereitungsplan und digitaler Begleitung findest du Orientierung für deinen Neustart.', 'Ehliyetin alındı ve nasıl devam edeceğini bilmiyor musun? Kişisel danışmanlık, düzenli bir hazırlık planı ve dijital destekle yeni başlangıcın için yön bul.')}</p>
-      <div class="ctas"><button class="btn gold" data-act="checkOpen">${T('MPU-Check starten', 'MPU-Check başlat')}</button><button class="btn ghost" data-act="scrollTo" data-id="w-app">${T('Dein MPU App entdecken', 'Dein MPU App\'i keşfet')}</button></div>
+      <div class="ctas"><button class="btn gold" data-act="checkOpen">${T('MPU-Check starten', 'MPU-Check başlat')}</button><button class="btn ghost" data-act="scrollTo" data-id="w-app">${T('Muster MPU App entdecken', 'Muster MPU App\'i keşfet')}</button></div>
       <div class="checks"><span>${ic('check', 'sm')} ${T('Unverbindlicher Einstieg', 'Bağlayıcı olmayan başlangıç')}</span><span>${ic('check', 'sm')} ${T('Online & persönlich', 'Online ve yüz yüze')}</span><span>${ic('check', 'sm')} ${T('3 Standorte · 5 Sprachen', '3 şube · 5 dil')}</span></div>
     </div>
   </section>
   <div class="trust"><div class="in">
     <div>${ic('target')}<div><b>${T('Individuelle Vorbereitung', 'Kişiye özel hazırlık')}</b><small>${T('Auf deine Situation abgestimmt', 'Durumuna göre planlanır')}</small></div></div>
     <div>${ic('clock')}<div><b>${T('Flexible Gespräche', 'Esnek görüşmeler')}</b><small>${T('Auch online möglich', 'Online da mümkün')}</small></div></div>
-    <div>${ic('phone')}<div><b>Dein MPU App</b><small>${T('Dein digitaler MPU-Begleiter', 'Dijital MPU yol arkadaşın')}</small></div></div>
+    <div>${ic('phone')}<div><b>Muster MPU App</b><small>${T('Dein digitaler MPU-Begleiter', 'Dijital MPU yol arkadaşın')}</small></div></div>
   </div></div>
 
   <section class="ws"><div class="in two">
@@ -1109,7 +1109,7 @@ function renderSite() {
   <section class="ws dark" id="w-app"><div class="in appband">
     <div>
       <div class="eyebrow">${T('Persönlich. Strukturiert. Digital.', 'Kişisel. Düzenli. Dijital.')}</div>
-      <h2>${T('Dein MPU – die App.', 'Dein MPU App.')}</h2>
+      <h2>${T('Muster MPU – die App.', 'Muster MPU App.')}</h2>
       <p class="sub">${T('Dein Beratungsteam, dein MPU-Fahrplan, Termine, Aufgaben und Dokumente – an einem Ort, auf iPhone und Android.', 'Danışman ekibin, MPU yol haritan, randevular, görevler ve belgeler tek yerde; iPhone ve Android\'de.')}</p>
       <ul class="ticks" style="margin:22px 0 28px">${[['Deinen nächsten Schritt kennen', 'Sıradaki adımını bil'], ['Fortschritt und Abstinenz-Fristen im Blick', 'İlerlemeyi ve abstinans tarihlerini takip et'], ['Unterlagen per Foto hochladen', 'Belgeleri fotoğrafla yükle'], ['Direkt mit deinem Beratungsteam schreiben', 'Danışman ekibine doğrudan yaz']].map(x => `<li>${ic('check', 'sm')}<span>${T(x[0], x[1])}</span></li>`).join('')}</ul>
       <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn gold" data-act="go" data-v="app">${T('App interaktiv entdecken', 'Uygulamayı etkileşimli keşfet')}</button><button class="btn ghost" data-act="go" data-v="app">${T('Kunden-Login', 'Müşteri girişi')}</button></div>
@@ -1151,11 +1151,11 @@ function renderSite() {
 
   <section class="cta"><div class="in"><div><h2>${T('Dein Neustart beginnt jetzt.', 'Yeni başlangıcın şimdi başlıyor.')}</h2><p>${T('Lass uns gemeinsam herausfinden, welcher Weg zu dir passt.', 'Sana uygun yolu birlikte bulalım.')}</p></div><button class="btn gold" data-act="checkOpen">${T('MPU-Check starten', 'MPU-Check başlat')}</button></div></section>
   <footer class="foot"><div class="in">
-    <div><div class="wlogo" style="margin-bottom:14px">${logo(44, true)}<div class="wm" style="border-color:rgba(198,161,91,.35)"><b style="color:#fff">DEIN <span>MPU</span></b><small style="color:#9fb0c3;border-color:rgba(198,161,91,.35)">${T('Digitale MPU-Vorbereitung', 'Dijital MPU hazırlığı')}</small></div></div><p style="max-width:320px;line-height:1.7">${T('Persönliche MPU-Vorbereitung in Berlin, München und Köln – vor Ort und online.', 'Berlin, Münih ve Köln\'de kişisel MPU hazırlığı; yüz yüze ve online.')}</p></div>
+    <div><div class="wlogo" style="margin-bottom:14px">${logo(44, true)}<div class="wm" style="border-color:rgba(198,161,91,.35)"><b style="color:#fff">MUSTER <span>MPU</span></b><small style="color:#9fb0c3;border-color:rgba(198,161,91,.35)">${T('Digitale MPU-Vorbereitung', 'Dijital MPU hazırlığı')}</small></div></div><p style="max-width:320px;line-height:1.7">${T('Persönliche MPU-Vorbereitung in Berlin, München und Köln – vor Ort und online.', 'Berlin, Münih ve Köln\'de kişisel MPU hazırlığı; yüz yüze ve online.')}</p></div>
     <div><h4>${T('Vorbereitung', 'Hazırlık')}</h4><a>${T('MPU Alkohol', 'Alkol MPU')}</a><a>${T('MPU Drogen', 'Uyuşturucu MPU')}</a><a>${T('MPU Punkte', 'Puan MPU')}</a><a>${T('Abstinenznachweise', 'Abstinans kanıtları')}</a></div>
-    <div><h4>${T('Service', 'Hizmet')}</h4><a data-act="checkOpen">MPU-Check</a><a data-act="go" data-v="app">Dein MPU App</a><a data-act="go" data-v="kanzlei">${T('Kanzlei-Zugang', 'Avukat girişi')}</a><a data-act="scrollTo" data-id="w-blog">${T('Ratgeber & Videos', 'Rehber ve videolar')}</a></div>
+    <div><h4>${T('Service', 'Hizmet')}</h4><a data-act="checkOpen">MPU-Check</a><a data-act="go" data-v="app">Muster MPU App</a><a data-act="go" data-v="kanzlei">${T('Kanzlei-Zugang', 'Avukat girişi')}</a><a data-act="scrollTo" data-id="w-blog">${T('Ratgeber & Videos', 'Rehber ve videolar')}</a></div>
     <div><h4>${T('Rechtliches', 'Yasal')}</h4><a>Impressum</a><a>${T('Datenschutz (DSGVO)', 'Gizlilik (DSGVO)')}</a><a>${T('Cookie-Einstellungen', 'Çerez ayarları')}</a><a>AGB</a></div>
-    <div class="legal"><span>© 2027 Dein MPU · ${T('Designvorschau mit Beispieldaten', 'Örnek verilerle tasarım önizlemesi')}</span><span>${T('Fiktive Beispielmarke · Keine Live-Dienste', 'Kurgusal örnek marka · Canlı hizmet yok')}</span></div>
+    <div class="legal"><span>© 2027 Muster MPU · ${T('Designvorschau mit Beispieldaten', 'Örnek verilerle tasarım önizlemesi')}</span><span>${T('Fiktive Beispielmarke · Keine Live-Dienste', 'Kurgusal örnek marka · Canlı hizmet yok')}</span></div>
   </div></footer>`;
   el.scrollTop = top;
 }
@@ -1182,7 +1182,7 @@ function renderCheck() {
     <label class="consent"><input type="checkbox" id="ck-c" checked> <span>${T('Ich stimme der Verarbeitung meiner Daten zur Kontaktaufnahme gemäß Datenschutzerklärung zu.', 'Verilerimin iletişim amacıyla gizlilik politikasına göre işlenmesini kabul ediyorum.')}</span></label>`;
   }
   const can = i === 3 || c[steps[i].k];
-  modal(`<div class="mhd"><div class="t">${ic('sparkle')} DEIN MPU</div><button class="xbtn" data-act="closeModal" aria-label="${T('Schließen', 'Kapat')}">${ic('x')}</button></div>
+  modal(`<div class="mhd"><div class="t">${ic('sparkle')} MUSTER MPU</div><button class="xbtn" data-act="closeModal" aria-label="${T('Schließen', 'Kapat')}">${ic('x')}</button></div>
   <div class="mbd"><div class="eyebrow dk" style="font-size:11px">${T('MPU-Check · Schritt', 'MPU-Check · Adım')} ${i + 1} ${T('von', '/')} 4</div>
   <div class="progress4">${[0, 1, 2, 3].map(n => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div>
   ${body}
@@ -1252,7 +1252,7 @@ function renderAdmin() {
   const ct = { leads: n.leads, review: 0, inbox: n.inbox, auth: n.auth, cal: n.req };
   el.innerHTML = `<aside class="side">
     <div class="org">
-      <div style="display:flex;align-items:center;gap:10px">${logo(36)}<div><b style="font-size:13px;letter-spacing:.04em">DEIN <span style="color:var(--gold2)">MPU</span></b><div class="note" style="font-size:11.5px">${T('Verwaltungsportal', 'Yönetim paneli')}</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px">${logo(36)}<div><b style="font-size:13px;letter-spacing:.04em">MUSTER <span style="color:var(--gold2)">MPU</span></b><div class="note" style="font-size:11.5px">${T('Verwaltungsportal', 'Yönetim paneli')}</div></div></div>
       <div style="margin-top:12px"><label class="l" for="brsel" style="font-size:11px">${T('Standort', 'Şube')}</label><select class="sel" id="brsel" data-in="branch">${[['all', T('Alle Standorte', 'Tüm şubeler')], ...S.branches.map(b => [b.id, b.name])].map(o => `<option value="${o[0]}" ${S.branch === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div>
       <button class="who" data-act="roleMenu"><span class="av g">${m.ini}</span><span style="flex:1"><b>${m.name}</b><small>${roleName(S.role)} · ${T('Rolle wechseln', 'Rol değiştir')}</small></span>${ic('down', 'sm')}</button>
     </div>
@@ -1561,7 +1561,7 @@ SET.pkgs = () => `<div class="cols three">${S.pkgs.map((p, i) => `<div class="pn
   <div class="pn"><div class="hd"><h2>${ic('alert')} ${T('Stornoregel', 'İptal kuralı')}</h2></div><div class="bd"><div class="frow" style="margin-top:0;max-width:520px"><div><label class="l" for="ch">${T('Kostenfrei bis (Std. vorher)', 'Ücretsiz (saat önce)')}</label><input class="f" id="ch" type="number" data-in="cancelH" value="${S.cancel.h}"></div><div><label class="l" for="cf">${T('Gebühr danach (€)', 'Sonrası ücret (€)')}</label><input class="f" id="cf" type="number" data-in="cancelF" value="${S.cancel.fee}"></div></div><p class="note">${T('Beispielpreise. Gilt automatisch für App-Absagen und erscheint in den AGB.', 'Örnek fiyatlar. Uygulamadan iptallerde otomatik uygulanır.')}</p></div></div>`;
 SET.tpl = () => {
   const t = S.tpls[S.tpl], c = cl('c1'), a = S.auths[c.auth], b = S.branches[0];
-  const vars = { KUNDE_NAME: c.name, KUNDE_VORNAME: c.name.split(' ')[0], KUNDE_GEBURTSDATUM: c.born, AKTENZEICHEN: c.no, BEHOERDE: a.name, BERATER_NAME: st(c.staff).name, STANDORT_ADRESSE: 'Dein MPU · ' + b.addr, STANDORT_EMAIL: 'berlin@dein-mpu.example', TERMIN_TITEL: 'Einzelberatung #5', TERMIN_DATUM: '14.01.2027', TERMIN_ZEIT: '10:00' };
+  const vars = { KUNDE_NAME: c.name, KUNDE_VORNAME: c.name.split(' ')[0], KUNDE_GEBURTSDATUM: c.born, AKTENZEICHEN: c.no, BEHOERDE: a.name, BERATER_NAME: st(c.staff).name, STANDORT_ADRESSE: 'Muster MPU · ' + b.addr, STANDORT_EMAIL: 'berlin@muster-mpu.example', TERMIN_TITEL: 'Einzelberatung #5', TERMIN_DATUM: '14.01.2027', TERMIN_ZEIT: '10:00' };
   const prev = esc(t.body).replace(/\{([A-Z_]+)\}/g, (m, k) => vars[k] ? `<mark>${esc(vars[k])}</mark>` : m);
   return `<div class="cols eq"><div class="pn"><div class="hd" style="flex-wrap:wrap"><div class="seg">${Object.keys(S.tpls).map(k => `<button class="${S.tpl === k ? 'on' : ''}" data-act="tplSel" data-k="${k}">${T(S.tpls[k].de, S.tpls[k].tr)}</button>`).join('')}</div></div><div class="bd"><label class="l">${T('Platzhalter einfügen', 'Değişken ekle')}</label><div class="vars">${Object.keys(vars).map(k => `<button data-act="tplVar" data-k="${k}">{${k}}</button>`).join('')}</div><textarea class="f" id="tpl-body" data-in="tplBody" style="min-height:340px;margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px">${esc(t.body)}</textarea></div></div>
   <div><div class="note" style="margin-bottom:8px">${T('Vorschau mit Akte', 'Önizleme dosyası')}: ${c.name}</div><div class="letter" id="tpl-prev">${prev}</div></div></div>`;
@@ -1613,7 +1613,7 @@ function renderApp() {
   side.innerHTML = `
   <div class="appinfo">
     <div class="eyebrow">${T('Persönlich. Strukturiert. Digital.', 'Kişisel. Düzenli. Dijital.')}</div>
-    <h2>Dein MPU<em>App.</em></h2>
+    <h2>Muster MPU<em>App.</em></h2>
     <p>${T('Interaktive Vorschau einer geplanten nativen App für iPhone und Android. Aktionen erscheinen in der Demo sofort im Verwaltungsportal – und umgekehrt.', 'iPhone ve Android için planlanan mobil uygulamanın etkileşimli demosu. İşlemler demo yönetim panelinde anında görünür.')}</p>
     <ul class="ticks">${[['Fahrplan & Aufgaben mit Fragebögen', 'Yol haritası ve anketli görevler'], ['Termine anfragen, absagen, Videoraum', 'Randevu talebi, iptal, video odası'], ['Unterlagen per Foto oder PDF hochladen', 'Belgeleri fotoğraf veya PDF olarak yükleme'], ['Vollmacht digital unterschreiben', 'Vekâleti dijital imzalama'], ['Push bei Freigabe, Termin & Einbestellung', 'Onay, randevu ve çağrıda bildirim'], ['Anmeldung mit Face ID / Fingerabdruck', 'Face ID / parmak iziyle giriş']].map(x => `<li>${ic('check', 'sm')}<span>${T(x[0], x[1])}</span></li>`).join('')}</ul>
     ${S.posts.filter(p => p.pub && p.placement === 'app' && p.media).map(p => `<button class="app-video-link" data-act="demoVideo" data-id="${esc(p.id)}"><img src="${esc(p.poster)}" alt=""><span><b>${esc(T(p.de,p.tr || p.de))}</b><small>${T('Produktvideo ansehen', 'Ürün videosunu izle')} · ${esc(p.duration)}</small></span>${ic('play','sm')}</button>`).join('')}
@@ -1622,8 +1622,8 @@ function renderApp() {
   </div>
   <div class="phone"><div class="island"></div><div class="scr">
     <div class="sbar"><span>9:41</span><span class="r">${ic('signal', 'sm')}${ic('wifi', 'sm')}${ic('battery', 'sm')}</span></div>
-    ${S.push ? `<button class="push" data-act="pushTap"><span class="pi">${logo(26, true)}</span><span style="flex:1;text-align:left"><b>Dein MPU <small>${T('jetzt', 'şimdi')}</small></b><span style="font-weight:600">${esc(S.push.title)}</span><span>${esc(S.push.text)}</span></span></button>` : ''}
-    <div class="ahd"><div class="lg">${logo(30)}<div><b>DEIN <span>MPU</span></b><small>${T('Digitale MPU-Vorbereitung', 'Dijital MPU hazırlığı')}</small></div></div><div style="display:flex;gap:4px;align-items:center"><button class="bell" data-act="appTab" data-t="chat" aria-label="${T('Mitteilungen', 'Bildirimler')}">${ic('bell')}${S.bellApp ? '<i></i>' : ''}</button><span class="av g" style="width:32px;height:32px">${c.name[0]}</span></div></div>
+    ${S.push ? `<button class="push" data-act="pushTap"><span class="pi">${logo(26, true)}</span><span style="flex:1;text-align:left"><b>Muster MPU <small>${T('jetzt', 'şimdi')}</small></b><span style="font-weight:600">${esc(S.push.title)}</span><span>${esc(S.push.text)}</span></span></button>` : ''}
+    <div class="ahd"><div class="lg">${logo(30)}<div><b>MUSTER <span>MPU</span></b><small>${T('Digitale MPU-Vorbereitung', 'Dijital MPU hazırlığı')}</small></div></div><div style="display:flex;gap:4px;align-items:center"><button class="bell" data-act="appTab" data-t="chat" aria-label="${T('Mitteilungen', 'Bildirimler')}">${ic('bell')}${S.bellApp ? '<i></i>' : ''}</button><span class="av g" style="width:32px;height:32px">${c.name[0]}</span></div></div>
     <div class="acont">${APP[S.appTab](c)}</div>
     ${S.appTab === 'chat' ? `<form class="acompose" data-act="sendApp"><input id="app-msg" placeholder="${T('Nachricht schreiben …', 'Mesaj yaz …')}" autocomplete="off"><button type="submit" aria-label="${T('Senden', 'Gönder')}">${ic('send', 'sm')}</button></form>` : ''}
     <nav class="tabbar">${tabs.map(t => `<button class="${S.appTab === t[0] ? 'on' : ''}" data-act="appTab" data-t="${t[0]}">${ic(t[1])}${t[2]}${badge[t[0]] ? `<span class="ct">${badge[t[0]]}</span>` : ''}</button>`).join('')}</nav>
@@ -1705,7 +1705,7 @@ APP.chat = c => {
 function sheet(c) {
   const sh = S.appSheet;
   const wrap = h => `<div class="sheet" data-act="sheetBg"><div class="sb" data-stop="1"><div class="grab"></div>${h}</div></div>`;
-  if (sh.type === 'sig') return wrap(`<h2>${T('Vollmacht zur Akteneinsicht', 'Dosya inceleme vekâletnamesi')}</h2><p class="s" style="font-size:12.5px;color:var(--mute);line-height:1.5">${T('Ich bevollmächtige Dein MPU, bei der', 'Dein MPU\'i')} ${S.auths[c.auth].name} ${T('Einsicht in meine Fahrerlaubnisakte zu nehmen und Kopien anzufordern.', 'nezdindeki ehliyet dosyamı incelemek ve kopya talep etmek üzere yetkilendiriyorum.')}</p>
+  if (sh.type === 'sig') return wrap(`<h2>${T('Vollmacht zur Akteneinsicht', 'Dosya inceleme vekâletnamesi')}</h2><p class="s" style="font-size:12.5px;color:var(--mute);line-height:1.5">${T('Ich bevollmächtige Muster MPU, bei der', 'Muster MPU\'yu')} ${S.auths[c.auth].name} ${T('Einsicht in meine Fahrerlaubnisakte zu nehmen und Kopien anzufordern.', 'nezdindeki ehliyet dosyamı incelemek ve kopya talep etmek üzere yetkilendiriyorum.')}</p>
     <div style="font-size:12px;background:var(--paper);border-radius:10px;padding:10px;margin:10px 0;line-height:1.6">${esc(c.name)} · ${T('geb.', 'doğ.')} ${c.born}<br>${T('Aktenzeichen', 'Dosya no')}: ${c.no}</div>
     <label class="l">${T('Hier mit dem Finger unterschreiben', 'Parmağınla buraya imzala')}</label><canvas class="sigpad" id="sigpad" width="640" height="300"></canvas>
     <div style="display:flex;gap:8px;margin-top:4px"><button class="abtn out" style="flex:1" data-act="sigClear">${T('Löschen', 'Temizle')}</button><button class="abtn" style="flex:2" id="sigok" data-act="sigOk" disabled>${ic('check', 'sm')} ${T('Unterschreiben', 'İmzala')}</button></div>
@@ -1776,7 +1776,7 @@ const HASH = { site: 'website', admin: 'verwaltung', app: 'app', live: 'live-syn
 const VIEWS = [['live', 'split', 'Live-Sync', 'Canlı senkron'], ['site', 'globe', 'Website', 'Web sitesi'], ['admin', 'monitor', 'Verwaltungsportal', 'Yönetim paneli'], ['app', 'phone', 'Klienten-App', 'Danışan uygulaması'], ['kanzlei', 'scale', 'Kanzlei-Portal', 'Avukat portalı']];
 
 function renderBar() {
-  document.getElementById('bar').innerHTML = `<div class="brand">${logo(34, true)}<div><b>DEIN <span>MPU</span></b><small>${T('NEXERIOS · Vertriebsdemo', 'NEXERIOS · Satış demosu')}</small></div></div>
+  document.getElementById('bar').innerHTML = `<div class="brand">${logo(34, true)}<div><b>MUSTER <span>MPU</span></b><small>${T('NEXERIOS · Vertriebsdemo', 'NEXERIOS · Satış demosu')}</small></div></div>
   <span class="livepill"><i></i>${T('Demo-Sync aktiv', 'Demo senkronizasyonu')}</span>
   <nav id="tabs">${VIEWS.map(v => `<button class="${S.view === v[0] ? 'on' : ''}" data-act="go" data-v="${v[0]}">${ic(v[1], 'sm')}<span>${T(v[2], v[3])}</span></button>`).join('')}</nav>
   <button class="resetbtn" data-act="reset" title="${T('Demo zurücksetzen', 'Demoyu sıfırla')}">${ic('refresh', 'sm')}<span>${T('Zurücksetzen', 'Sıfırla')}</span></button>
@@ -1872,7 +1872,7 @@ ACT.cert = d => {
   const c = cl(d.id), ses = sessionsOf(c), h = ses.reduce((s, x) => s + x[3], 0);
   let r = 3, qr = ''; for (let i = 0; i < 81; i++) { r = (r * 9301 + 49297) % 233280; const corner = (i % 9 < 3 && i < 27) || (i % 9 > 5 && i < 27) || (i % 9 < 3 && i > 53); qr += `<i class="${corner || r / 233280 > .5 ? '' : 'o'}"></i>`; }
   modal(`<div class="mhd"><div class="t">${ic('award', 'sm')} ${T('Vorschau', 'Önizleme')}</div><button class="xbtn" data-act="closeModal">${ic('x')}</button></div><div class="mbd"><div class="cert">
-  <div style="display:flex;justify-content:space-between;align-items:center">${logo(56)}<div style="text-align:right;font-size:12px;color:var(--mute)">Dein MPU · ${brn(c.br)}<br>${(S.branches.find(b => b.id === c.br) || {}).addr || ''}</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">${logo(56)}<div style="text-align:right;font-size:12px;color:var(--mute)">Muster MPU · ${brn(c.br)}<br>${(S.branches.find(b => b.id === c.br) || {}).addr || ''}</div></div>
   <h2>${T('Teilnahmebescheinigung', 'Katılım belgesi')}</h2><div class="sub">${T('über die verkehrspsychologische Vorbereitung', 'trafik psikolojisi hazırlığına katılım')}</div>
   <p>${T('Hiermit bestätigen wir, dass', 'İşbu belge ile')} <b>${esc(c.name)}</b>, ${T('geb.', 'doğ.')} ${c.born}, ${T('im Zeitraum vom', 'tarihleri arasında')} ${ses[0][0]} ${T('bis', '–')} ${ses[ses.length - 1][0]} ${T('an folgenden Sitzungen teilgenommen hat:', 'aşağıdaki seanslara katıldığını onaylarız:')}</p>
   <table><thead><tr><th>${T('Datum', 'Tarih')}</th><th>${T('Inhalt', 'İçerik')}</th><th>${T('Dauer', 'Süre')}</th></tr></thead><tbody>${ses.map(s => `<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[3]} min</td></tr>`).join('')}<tr><td></td><td><b>${T('Gesamt', 'Toplam')}</b></td><td><b>${(h / 60).toFixed(1).replace('.', ',')} h</b></td></tr></tbody></table>
@@ -1883,7 +1883,7 @@ ACT.certSend = d => { const c = cl(d.id); closeModal(); S.docs.push({ id: 'd' + 
 
 /* ---------- Termine ---------- */
 ACT.apptOk = d => { const a = S.appts.find(x => x.id === d.id); a.st = 'ok'; a.fresh = true; const c = cl(a.cid[0]); logAdd(T('Terminanfrage bestätigt: ', 'Randevu talebi onaylandı: ') + c.name, me().name, 'admin'); if (c.id === S.appClient) pushApp(T('Termin bestätigt', 'Randevu onaylandı'), dfmt(a.d, true) + ' · ' + a.t, 'termine'); toast(T('Termin bestätigt', 'Randevu onaylandı'), c.name + ' · ' + dfmt(a.d) + ' ' + a.t, 'cal'); rr(); };
-ACT.apptInfo = d => { const a = S.appts.find(x => x.id === d.id); modal(`<div class="mhd"><div class="t">${ic('cal', 'sm')} ${T('Termin', 'Randevu')}</div><button class="xbtn" data-act="closeModal">${ic('x')}</button></div><div class="mbd"><h3>${esc(T(a.de, a.tr))}</h3><dl class="kv" style="margin-top:14px"><dt>${T('Datum', 'Tarih')}</dt><dd>${dfmt(a.d, true)} · ${a.t}</dd><dt>${T('Teilnehmer', 'Katılımcılar')}</dt><dd>${a.cid.map(x => cl(x).name).join(', ')}${a.seats ? ' · ' + a.seats + ' ' + T('Plätze', 'yer') : ''}</dd><dt>${T('Berater/in', 'Danışman')}</dt><dd>${st(a.staff).name}</dd><dt>${T('Ort', 'Yer')}</dt><dd>${a.mode === 'online' ? `${ic('video', 'sm')} meet.dein-mpu.example/${a.id}` : brn(st(a.staff).br)}</dd></dl>${a.st === 'req' ? `<div class="mft"><span></span><button class="btn gold" data-act="apptOk" data-id="${a.id}">${T('Bestätigen', 'Onayla')}</button></div>` : `<div class="mft"><button class="btn line" data-act="attend" data-id="${a.id}">${ic('check', 'sm')} ${T('Als teilgenommen markieren', 'Katıldı olarak işaretle')}</button></div>`}</div>`); };
+ACT.apptInfo = d => { const a = S.appts.find(x => x.id === d.id); modal(`<div class="mhd"><div class="t">${ic('cal', 'sm')} ${T('Termin', 'Randevu')}</div><button class="xbtn" data-act="closeModal">${ic('x')}</button></div><div class="mbd"><h3>${esc(T(a.de, a.tr))}</h3><dl class="kv" style="margin-top:14px"><dt>${T('Datum', 'Tarih')}</dt><dd>${dfmt(a.d, true)} · ${a.t}</dd><dt>${T('Teilnehmer', 'Katılımcılar')}</dt><dd>${a.cid.map(x => cl(x).name).join(', ')}${a.seats ? ' · ' + a.seats + ' ' + T('Plätze', 'yer') : ''}</dd><dt>${T('Berater/in', 'Danışman')}</dt><dd>${st(a.staff).name}</dd><dt>${T('Ort', 'Yer')}</dt><dd>${a.mode === 'online' ? `${ic('video', 'sm')} meet.muster-mpu.example/${a.id}` : brn(st(a.staff).br)}</dd></dl>${a.st === 'req' ? `<div class="mft"><span></span><button class="btn gold" data-act="apptOk" data-id="${a.id}">${T('Bestätigen', 'Onayla')}</button></div>` : `<div class="mft"><button class="btn line" data-act="attend" data-id="${a.id}">${ic('check', 'sm')} ${T('Als teilgenommen markieren', 'Katıldı olarak işaretle')}</button></div>`}</div>`); };
 ACT.attend = d => { const a = S.appts.find(x => x.id === d.id); a.cid.forEach(x => { const c = cl(x); if (c.used < c.total) c.used++; }); closeModal(); toast(T('Teilnahme dokumentiert', 'Katılım kaydedildi'), T('Sitzung vom Paket abgezogen', 'Seans paketten düşüldü'), 'check'); rr(); };
 ACT.newAppt = d => {
   const L = visClients();
@@ -1928,7 +1928,7 @@ ACT.callUrine = d => {
 ACT.vmRemind = d => { const c = cl(d.id); if (c.id === S.appClient) pushApp(T('Erinnerung', 'Hatırlatma'), T('Bitte unterschreibe deine Vollmacht in der App.', 'Lütfen vekâletnameni uygulamada imzala.'), 'start'); toast(T('Erinnerung gesendet', 'Hatırlatma gönderildi'), c.name, 'bell'); rr(); };
 ACT.akteReq = d => {
   const c = cl(d.id), a = S.auths[c.auth], b = S.branches.find(x => x.id === c.br);
-  const vars = { KUNDE_NAME: c.name, KUNDE_VORNAME: c.name.split(' ')[0], KUNDE_GEBURTSDATUM: c.born, AKTENZEICHEN: c.no, BEHOERDE: a.name, BERATER_NAME: st(c.staff).name, STANDORT_ADRESSE: 'Dein MPU · ' + b.addr, STANDORT_EMAIL: b.id + '@dein-mpu.example' };
+  const vars = { KUNDE_NAME: c.name, KUNDE_VORNAME: c.name.split(' ')[0], KUNDE_GEBURTSDATUM: c.born, AKTENZEICHEN: c.no, BEHOERDE: a.name, BERATER_NAME: st(c.staff).name, STANDORT_ADRESSE: 'Muster MPU · ' + b.addr, STANDORT_EMAIL: b.id + '@muster-mpu.example' };
   const body = esc(S.tpls.t1.body).replace(/\{([A-Z_]+)\}/g, (m, k) => vars[k] ? `<mark>${esc(vars[k])}</mark>` : m);
   modal(`<div class="mhd"><div class="t">${ic('send', 'sm')} ${T('Akteneinsicht anfordern', 'Dosya talebi')}</div><button class="xbtn" data-act="closeModal">${ic('x')}</button></div><div class="mbd"><p class="note" style="margin-top:0">${T('Vorlage „Akteneinsicht“ · automatisch ausgefüllt · Anlage: Vollmacht (signiert)', '“Dosya talebi” şablonu · otomatik dolduruldu · ek: vekâletname (imzalı)')}</p><div class="letter" style="max-height:340px;overflow:auto">${body}</div><div class="mft"><span class="note">${T('Versand per', 'Gönderim:')} ${a.ch} · ${a.mail}</span><button class="btn gold" data-act="akteSend" data-id="${c.id}">${ic('send', 'sm')} ${T('Senden', 'Gönder')}</button></div></div>`, true);
 };
@@ -1952,7 +1952,7 @@ ACT.newPost = () => {
   <label class="l" for="np-t">${T('Titel', 'Başlık')}</label><input class="f" id="np-t" data-in="npT" value="${T('MPU nach negativem Gutachten: So geht es weiter', 'Olumsuz rapordan sonra MPU: Nasıl devam edilir')}">
   <div class="frow"><div><label class="l" for="np-c">${T('Kategorie', 'Kategori')}</label><select class="f" id="np-c"><option>Ablauf</option><option>Alkohol</option><option>Cannabis</option><option>Abstinenz</option></select></div><div><label class="l">${T('Sprachen', 'Diller')}</label><div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:6px">${['DE', 'TR', 'EN', 'PL', 'RU'].map((l, i) => `<label class="chip ${i < 2 ? 'gold' : ''}" style="cursor:pointer"><input type="checkbox" id="np-l-${l}" ${i < 2 ? 'checked' : ''} style="display:none" data-in="npL">${l}</label>`).join('')}</div></div></div>
   <label class="l" for="np-e" style="margin-top:12px">${T('Kurzbeschreibung', 'Kısa açıklama')}</label><textarea class="f" id="np-e" data-in="npT" style="min-height:70px">${T('Ein negatives Gutachten ist kein Endpunkt. Welche Schritte jetzt sinnvoll sind und wie du dich neu vorbereitest.', 'Olumsuz rapor son değildir. Şimdi hangi adımlar mantıklı ve nasıl yeniden hazırlanırsın.')}</textarea>
-  <div style="margin-top:14px"><label class="l">${T('Google-Vorschau', 'Google önizlemesi')}</label><div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:Arial,sans-serif"><div style="font-size:12px;color:#202124">dein-mpu.example › ratgeber</div><div style="color:#1a0dab;font-size:18px;margin:2px 0" id="np-gt">${T('MPU nach negativem Gutachten: So geht es weiter', 'Olumsuz rapordan sonra MPU: Nasıl devam edilir')}</div><div style="font-size:13px;color:#4d5156" id="np-ge">${T('Ein negatives Gutachten ist kein Endpunkt. Welche Schritte jetzt sinnvoll sind und wie du dich neu vorbereitest.', 'Olumsuz rapor son değildir. Şimdi hangi adımlar mantıklı ve nasıl yeniden hazırlanırsın.')}</div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="chip ok">${ic('check', 'sm')} ${T('Titel-Länge ok', 'Başlık uzunluğu uygun')}</span><span class="chip ok">${ic('check', 'sm')} Schema „Article“</span><span class="chip ok">${ic('check', 'sm')} hreflang</span><span class="chip warn">${T('Interne Links: 1 → empfohlen 3', 'İç link: 1 → önerilen 3')}</span></div></div>
+  <div style="margin-top:14px"><label class="l">${T('Google-Vorschau', 'Google önizlemesi')}</label><div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:Arial,sans-serif"><div style="font-size:12px;color:#202124">muster-mpu.example › ratgeber</div><div style="color:#1a0dab;font-size:18px;margin:2px 0" id="np-gt">${T('MPU nach negativem Gutachten: So geht es weiter', 'Olumsuz rapordan sonra MPU: Nasıl devam edilir')}</div><div style="font-size:13px;color:#4d5156" id="np-ge">${T('Ein negatives Gutachten ist kein Endpunkt. Welche Schritte jetzt sinnvoll sind und wie du dich neu vorbereitest.', 'Olumsuz rapor son değildir. Şimdi hangi adımlar mantıklı ve nasıl yeniden hazırlanırsın.')}</div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="chip ok">${ic('check', 'sm')} ${T('Titel-Länge ok', 'Başlık uzunluğu uygun')}</span><span class="chip ok">${ic('check', 'sm')} Schema „Article“</span><span class="chip ok">${ic('check', 'sm')} hreflang</span><span class="chip warn">${T('Interne Links: 1 → empfohlen 3', 'İç link: 1 → önerilen 3')}</span></div></div>
   <div class="mft"><button class="btn line" data-act="closeModal">${T('Als Entwurf', 'Taslak')}</button><button class="btn gold" data-act="npSave">${ic('globe', 'sm')} ${T('Veröffentlichen', 'Yayınla')}</button></div></div>`, true);
   S.np = { ty: 'blog' };
 };
