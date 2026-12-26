@@ -629,3 +629,6 @@ body.v-live #toasts{right:auto;left:90px}
 .ws .in.vrow{margin-top:110px;padding-top:64px;border-top:1px solid rgba(198,161,91,.25);position:relative;z-index:1}
 .appband .phones{padding-bottom:30px}
 @media(max-width:980px){.ws .in.vrow{margin-top:56px;padding-top:40px}}
+.vrow.anl{margin-top:40px}
+.vfeature.white{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--sh)}
+@media(max-width:600px){.vfeature.white{padding:14px}}

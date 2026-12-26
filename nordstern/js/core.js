@@ -255,6 +255,7 @@ function seed() {
     posts: [
       { id: 'b1', ty: 'blog', cat: 'Alkohol', de: 'MPU wegen Alkohol: Was die Begutachtungsstelle wirklich wissen will', tr: 'Alkol nedeniyle MPU: Değerlendirme merkezi gerçekte neyi bilmek ister', ex: 'Warum Promillewerte allein nichts erklären – und worauf es im Gespräch ankommt.', exTr: 'Promil değeri tek başına neden yeterli değil, görüşmede asıl ne önemli.', pub: true, langs: ['DE', 'TR', 'EN'], seo: 94, views: 4120, read: 7, c1: '#13283f', c2: '#a8803a' },
       { id: 'b2', ty: 'video', cat: 'Ablauf', de: 'So läuft eine MPU ab', tr: 'MPU nasıl işler?', ex: 'Vom Schreiben der Führerscheinstelle bis zum Gespräch bei der Begutachtung: der Weg zur MPU in 80 Sekunden.', exTr: 'Ehliyet dairesinin yazısından değerlendirme görüşmesine kadar: MPU süreci 80 saniyede.', pub: true, langs: ['DE'], seo: 88, views: 2870, read: 2, duration: '1:20', media: MEDIA + 'mpu-ablauf.mp4', poster: MEDIA + 'mpu-ablauf-poster.jpg', c1: '#1c3753', c2: '#0c1c2e' },
+      { id: 'balk', ty: 'video', cat: 'Alkohol', placement: 'anlass', reason: 'alk', nolang: true, de: 'MPU wegen Alkohol: Der Weg zurück zum Führerschein', tr: 'Alkol nedeniyle MPU: Ehliyete dönüş yolu', ex: 'Vom Schreiben der Behörde über ehrliche Aufarbeitung, Abstinenznachweise und neue Gewohnheiten bis zum Neustart – ein Weg in 80 Sekunden.', exTr: 'Resmi yazıdan dürüst yüzleşmeye, abstinans kanıtlarına ve yeni alışkanlıklara, yeni başlangıca kadar: 80 saniyede bir yol.', pub: true, langs: ['DE'], seo: 90, views: 0, read: 2, duration: '1:20', media: MEDIA + 'mpu-alkohol.mp4', poster: MEDIA + 'mpu-alkohol-poster.jpg', c1: '#7a5a22', c2: '#0c1c2e' },
       { id: 'bapp', ty: 'video', cat: 'App', placement: 'app', de: 'Die App als digitaler MPU-Begleiter', tr: 'Dijital MPU yol arkadaşı uygulama', ex: 'Fahrplan, Termine, Dokumente, Chat und Aufgaben: die geplante Klienten-App in 64 Sekunden.', exTr: 'Yol haritası, randevular, belgeler, sohbet ve görevler: planlanan danışan uygulaması 64 saniyede.', pub: true, langs: ['DE'], seo: 89, views: 0, read: 1, duration: '1:04', media: MEDIA + 'dein-mpu-app.mp4', poster: MEDIA + 'dein-mpu-app-poster.jpg', c1: '#1c3753', c2: '#0c1c2e' },
       { id: 'b3', ty: 'blog', cat: 'Abstinenz', de: 'Haaranalyse oder Urinscreening? Der richtige Abstinenznachweis', tr: 'Saç analizi mi idrar testi mi? Doğru abstinans kanıtı', ex: 'Welche Nachweisform zu welcher Fragestellung passt und welche Fristen gelten.', exTr: 'Hangi kanıt hangi soru için uygun, hangi süreler geçerli.', pub: true, langs: ['DE', 'TR', 'EN', 'PL'], seo: 91, views: 3355, read: 6, c1: '#7a5a22', c2: '#c6a15b' },
       { id: 'b5', ty: 'blog', cat: 'Punkte', de: 'MPU wegen Punkten: Worauf es im Gespräch ankommt', tr: 'Puan nedeniyle MPU: Görüşmede ne önemli', ex: 'Warum einzelne Verstöße zusammen betrachtet werden und wie du deine Veränderung nachvollziehbar erklärst.', exTr: 'İhlaller neden birlikte değerlendirilir ve değişimini nasıl anlaşılır anlatırsın.', pub: true, langs: ['DE', 'TR'], seo: 86, views: 1980, read: 5, c1: '#3e2a66', c2: '#13283f' },
@@ -326,7 +327,8 @@ function closeModal() { const m = document.getElementById('modal'); m.classList.
 ACT.closeModal = closeModal;
 
 /* ---------- Videos ---------- */
-const vids = () => S.posts.filter(p => p.pub && p.media);
+const vids = c => S.posts.filter(p => p.pub && p.media && (!c || !p.reason || p.reason === c.reason));
+const vlang = p => p.nolang ? '' : ' · ' + T('Deutsch', 'Almanca');
 const vidById = id => S.posts.find(p => p.id === id && p.media);
 function videoPlayer(p, auto) {
   return `<video class="vplayer" controls playsinline preload="metadata" ${auto ? 'autoplay' : ''} poster="${esc(p.poster)}" aria-label="${esc(T(p.de, p.tr || p.de))}"><source src="${esc(p.media)}" type="video/mp4">${T('Dein Browser unterstützt keine MP4-Videos.', 'Tarayıcın MP4 videolarını desteklemiyor.')}</video>`;
@@ -336,14 +338,14 @@ function videoFeature(p, tone, flip) {
   return `<article class="vfeature ${tone || ''} ${flip ? 'flip' : ''}">
     <div class="vframe">${videoPlayer(p)}</div>
     <div class="vcopy">
-      <span class="vmeta">${ic('video', 'sm')} ${app ? T('Produktfilm', 'Ürün filmi') : T('Erklärvideo', 'Bilgilendirme videosu')} · ${esc(p.duration)} · ${T('Deutsch', 'Almanca')}</span>
+      <span class="vmeta">${ic('video', 'sm')} ${app ? T('Produktfilm', 'Ürün filmi') : T('Erklärvideo', 'Bilgilendirme videosu')} · ${esc(p.duration)}${vlang(p)}</span>
       <h3>${esc(T(p.de, p.tr || p.de))}</h3>
       <p>${esc(T(p.ex, p.exTr || p.ex))}</p>
       ${app ? `<button class="btn gold s" data-act="go" data-v="app">${ic('phone', 'sm')} ${T('App interaktiv testen', 'Uygulamayı etkileşimli dene')}</button>` : `<button class="btn ${tone === 'dark' ? 'gold' : 'navy'} s" data-act="checkOpen">${T('Eigenen Fall prüfen', 'Kendi durumunu kontrol et')} ${ic('arrow', 'sm')}</button>`}
-      <span class="note">${app ? T('Produktvorschau · App für iPhone und Android in Planung.', 'Ürün önizlemesi · iPhone ve Android uygulaması planlanıyor.') : T('Beispielhafter Ablauf, ersetzt keine Beratung.', 'Örnek süreçtir, danışmanlığın yerini tutmaz.')}</span>
+      <span class="note">${app ? T('Produktvorschau · App für iPhone und Android in Planung.', 'Ürün önizlemesi · iPhone ve Android uygulaması planlanıyor.') : (p.reason === 'alk' ? T('Beispielhafter Weg bei einer MPU wegen Alkohol, ersetzt keine Beratung.', 'Alkol nedeniyle MPU için örnek bir yol, danışmanlığın yerini tutmaz.') : T('Beispielhafter Ablauf, ersetzt keine Beratung.', 'Örnek süreçtir, danışmanlığın yerini tutmaz.'))}</span>
     </div>
   </article>`;
 }
 function videoThumb(p, cls) {
-  return `<button class="vthumb ${cls || ''}" data-act="video" data-id="${esc(p.id)}"><span class="vimg"><img src="${esc(p.poster)}" alt="" loading="lazy"><span class="vplay">${ic('play', 'sm')}</span><span class="vdur">${esc(p.duration)}</span></span><span class="vtx"><b>${esc(T(p.de, p.tr || p.de))}</b><small>${p.placement === 'app' ? T('Produktfilm', 'Ürün filmi') : T('Erklärvideo', 'Bilgilendirme videosu')} · ${T('Deutsch', 'Almanca')}</small></span></button>`;
+  return `<button class="vthumb ${cls || ''}" data-act="video" data-id="${esc(p.id)}"><span class="vimg"><img src="${esc(p.poster)}" alt="" loading="lazy"><span class="vplay">${ic('play', 'sm')}</span><span class="vdur">${esc(p.duration)}</span></span><span class="vtx"><b>${esc(T(p.de, p.tr || p.de))}</b><small>${p.placement === 'app' ? T('Produktfilm', 'Ürün filmi') : T('Erklärvideo', 'Bilgilendirme videosu')}${vlang(p)}</small></span></button>`;
 }

@@ -30,7 +30,7 @@ const rr = () => renderAll();
 ACT.video = d => {
   const p = vidById(d.id); if (!p) return;
   document.querySelectorAll('video').forEach(v => v.pause());
-  modal(`<div class="mhd"><div class="t">${ic('video', 'sm')} ${p.placement === 'app' ? T('Produktfilm', 'Ürün filmi') : T('Erklärvideo', 'Bilgilendirme videosu')}</div><button class="xbtn" data-act="closeModal" aria-label="${T('Schließen', 'Kapat')}">${ic('x')}</button></div><div class="mbd"><h3>${esc(T(p.de, p.tr || p.de))}</h3><p class="note" style="margin:0 0 14px">${esc(p.duration)} · ${T('Deutsch', 'Almanca')} · ${esc(T(p.ex, p.exTr || p.ex))}</p><div class="vframe">${videoPlayer(p, true)}</div></div>`, true);
+  modal(`<div class="mhd"><div class="t">${ic('video', 'sm')} ${p.placement === 'app' ? T('Produktfilm', 'Ürün filmi') : T('Erklärvideo', 'Bilgilendirme videosu')}</div><button class="xbtn" data-act="closeModal" aria-label="${T('Schließen', 'Kapat')}">${ic('x')}</button></div><div class="mbd"><h3>${esc(T(p.de, p.tr || p.de))}</h3><p class="note" style="margin:0 0 14px">${esc(p.duration)}${vlang(p)} · ${esc(T(p.ex, p.exTr || p.ex))}</p><div class="vframe">${videoPlayer(p, true)}</div></div>`, true);
 };
 ACT.go = d => { S.view = d.v; if (d.v === 'admin' || d.v === 'live') S.akte = S.akte; history.replaceState(null, '', '#' + HASH[d.v]); rr(); };
 ACT.nav = d => { if (S.view !== 'admin' && S.view !== 'live') S.view = 'admin'; S.admin = d.k; S.akte = null; if (d.k === 'inbox') S.unreadAdmin = 0; rr(); };

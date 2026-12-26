@@ -124,7 +124,8 @@ function renderSite() {
   <section class="ws cream" id="w-anl"><div class="in">
     <div class="eyebrow dk">${T('MPU-Anlässe im Überblick', 'MPU nedenlerine genel bakış')}</div>
     <h2>${T('Jeder Anlass hat seine eigene Fragestellung.', 'Her nedenin kendi sorusu vardır.')}</h2>
-    <div class="grid4">${reasonsCards.map(r => `<div class="card"><div class="ic">${ic(r.i)}</div><h3>${T(r.de, r.tr)}</h3><p>${T(r.p[0], r.p[1])}</p><ul>${(S.lang === 'tr' ? r.l[1] : r.l[0]).map(x => `<li>${x}</li>`).join('')}</ul><span class="ulink" data-act="checkOpen" data-r="${r.k}">${T('MPU-Check', 'MPU-Check')} ${ic('arrow', 'sm')}</span></div>`).join('')}</div>
+    <div class="grid4">${reasonsCards.map(r => `<div class="card"><div class="ic">${ic(r.i)}</div><h3>${T(r.de, r.tr)}</h3><p>${T(r.p[0], r.p[1])}</p><ul>${(S.lang === 'tr' ? r.l[1] : r.l[0]).map(x => `<li>${x}</li>`).join('')}</ul><span class="ulink" data-act="checkOpen" data-r="${r.k}">${T('MPU-Check', 'MPU-Check')} ${ic('arrow', 'sm')}</span>${posts.filter(p => p.reason === r.k && p.media).map(p => `<span class="ulink" data-act="video" data-id="${esc(p.id)}" style="margin-left:22px">${ic('play', 'sm')} ${T('Video', 'Video')} · ${esc(p.duration)}</span>`).join('')}</div>`).join('')}</div>
+    ${posts.filter(p => p.placement === 'anlass' && p.media).map(p => `<div class="vrow anl">${videoFeature(p, 'white')}</div>`).join('')}
   </div></section>
 
   <section class="ws dark" id="w-app"><div class="in appband">
@@ -154,7 +155,7 @@ function renderSite() {
       <div><div class="eyebrow dk">${T('Verstehen, was auf dich zukommt', 'Seni neyin beklediğini anla')}</div><h2 style="margin-bottom:0">${T('Ratgeber & Videos', 'Rehber ve videolar')}</h2></div>
       <span class="note">${ic('refresh', 'sm')} ${T('Inhalte werden im Verwaltungsportal gepflegt', 'İçerikler yönetim panelinden güncellenir')}</span>
     </div>
-    ${posts.filter(p => p.media && p.placement !== 'app').map(p => `<div class="vrow">${videoFeature(p, 'light')}</div>`).join('')}
+    ${posts.filter(p => p.media && !p.placement).map(p => `<div class="vrow">${videoFeature(p, 'light')}</div>`).join('')}
     <div class="blog">${posts.filter(p => !p.media).slice(0, 6).map(p => `<article class="post"><div class="cov" style="background:linear-gradient(135deg,${p.c1},${p.c2})"><span class="tag">${esc(p.cat)}</span>${p.ty === 'video' ? `<span class="play">${ic('play')}</span>` : `<span style="opacity:.25">${logo(90, true)}</span>`}${p.fresh ? `<span class="new-badge">${T('NEU', 'YENİ')}</span>` : ''}</div><div class="bd"><h3>${esc(T(p.de, p.tr || p.de))}</h3><p>${esc(T(p.ex, p.exTr || p.ex))}</p><div class="meta"><span>${p.ty === 'video' ? ic('video', 'sm') + ' ' + T('Video', 'Video') : ic('file', 'sm') + ' ' + p.read + ' ' + T('Min. Lesezeit', 'dk okuma')}</span><span>${p.langs.join(' · ')}</span></div></div></article>`).join('')}</div>
   </div></section>
 
