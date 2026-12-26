@@ -628,7 +628,7 @@ body.v-live #toasts{right:auto;left:90px}
 
 
 /* Videos direkt in den Ratgeber-Karten */
-.post.haspl .meta[hidden]{display:none}
+.post.haspl .meta[hidden],.post.haspl>.cov:not(.vcov){display:none}
 .post .cov.vcov{height:auto;aspect-ratio:16/9;display:block;background:#08121c;overflow:hidden}
 .post .cov.vcov video{display:block;width:100%;height:100%;object-fit:cover;background:#08121c;border:0;border-radius:0;margin:0;box-shadow:none}
 .post .cov.vcov .tag{z-index:2;pointer-events:none}
@@ -1153,7 +1153,7 @@ function renderSite() {
       <span class="note">${ic('refresh', 'sm')} ${T('Inhalte werden im Verwaltungsportal gepflegt', 'İçerikler yönetim panelinden güncellenir')}</span>
     </div>
     <div class="mpu-video-library">${posts.filter(p => p.ty === 'video' && p.media && !p.placement).map(demoVideoFeature).join('')}</div>
-    <div class="blog">${posts.filter(p => !p.media).slice(0, 6).map(p => `<article class="post ${cardVid(p) ? 'haspl' : ''}">${cardVid(p) ? `<div class="cov vcov">${demoVideoPlayer(cardVid(p))}</div>` : ''}<div class="cov" style="background:linear-gradient(135deg,${p.c1},${p.c2})" ${false ? `data-act="demoVideo" data-id="${esc(cardVid(p).id)}" title="${T('Video abspielen', 'Videoyu oynat')}"` : ''}><span class="tag">${esc(p.cat)}</span>${p.ty === 'video' ? `<span class="mpu-video-pending">${T('Videovorschau · geplant', 'Video önizleme · planlanıyor')}</span>` : `<span style="opacity:.25">${logo(90, true)}</span>`}${p.fresh ? `<span class="new-badge">${T('NEU', 'YENİ')}</span>` : ''}</div><div class="bd"><h3>${esc(T(p.de, p.tr || p.de))}</h3><p>${esc(T(p.ex, p.exTr || p.ex))}</p><div class="meta" ${cardVid(p) ? 'hidden' : ''}><span>${p.ty === 'video' ? ic('video', 'sm') + ' ' + T('Video', 'Video') : ic('file', 'sm') + ' ' + p.read + ' ' + T('Min. Lesezeit', 'dk okuma')}</span><span>${p.langs.join(' · ')}</span></div></div></article>`).join('')}</div>
+    <div class="blog">${posts.filter(p => !p.media).slice(0, 6).map(p => `<article class="post ${cardVid(p) ? 'haspl' : ''}">${cardVid(p) ? `<div class="cov vcov">${demoVideoPlayer(cardVid(p))}<span class="tag">${esc(p.cat)}</span></div>` : ''}<div class="cov" style="background:linear-gradient(135deg,${p.c1},${p.c2})" ${false ? `data-act="demoVideo" data-id="${esc(cardVid(p).id)}" title="${T('Video abspielen', 'Videoyu oynat')}"` : ''}><span class="tag">${esc(p.cat)}</span>${p.ty === 'video' ? `<span class="mpu-video-pending">${T('Videovorschau · geplant', 'Video önizleme · planlanıyor')}</span>` : `<span style="opacity:.25">${logo(90, true)}</span>`}${p.fresh ? `<span class="new-badge">${T('NEU', 'YENİ')}</span>` : ''}</div><div class="bd"><h3>${esc(T(p.de, p.tr || p.de))}</h3><p>${esc(T(p.ex, p.exTr || p.ex))}</p><div class="meta" ${cardVid(p) ? 'hidden' : ''}><span>${p.ty === 'video' ? ic('video', 'sm') + ' ' + T('Video', 'Video') : ic('file', 'sm') + ' ' + p.read + ' ' + T('Min. Lesezeit', 'dk okuma')}</span><span>${p.langs.join(' · ')}</span></div></div></article>`).join('')}</div>
   </div></section>
 
   <section class="ws cream" id="w-loc"><div class="in">
