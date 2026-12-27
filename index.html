@@ -634,6 +634,9 @@ body.v-live #toasts{right:auto;left:90px}
 .post .cov.vcov .tag{z-index:2;pointer-events:none}
 .post .cov.vcov .cv-dur{position:absolute;right:12px;top:12px;bottom:auto;z-index:2;pointer-events:none;display:inline-flex;gap:5px;align-items:center;font-size:11.5px;font-weight:700;background:rgba(8,19,31,.82);color:#fff;padding:4px 8px;border-radius:5px}
 
+
+.blog.blog2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+@media(max-width:980px){.blog.blog2{grid-template-columns:minmax(0,1fr)}}
 /* App introduction film */
 .mpu-app-video-library{margin-top:76px}
 .mpu-app-video-library .mpu-video-feature{border:1px solid rgba(198,161,91,.38);background:#0b1725}
@@ -1157,6 +1160,7 @@ function renderSite() {
     </div>
     <div class="mpu-video-library">${posts.filter(p => p.ty === 'video' && p.media && !p.placement).map(demoVideoFeature).join('')}</div>
     <div class="blog">${posts.filter(p => !p.media).slice(0, 6).map(p => `<article class="post ${cardVid(p) ? 'haspl' : ''}">${cardVid(p) ? `<div class="cov vcov">${demoVideoPlayer(cardVid(p))}<span class="tag">${esc(p.cat)}</span></div>` : ''}<div class="cov" style="background:linear-gradient(135deg,${p.c1},${p.c2})" ${false ? `data-act="demoVideo" data-id="${esc(cardVid(p).id)}" title="${T('Video abspielen', 'Videoyu oynat')}"` : ''}><span class="tag">${esc(p.cat)}</span>${p.ty === 'video' ? `<span class="mpu-video-pending">${T('Videovorschau · geplant', 'Video önizleme · planlanıyor')}</span>` : `<span style="opacity:.25">${logo(90, true)}</span>`}${p.fresh ? `<span class="new-badge">${T('NEU', 'YENİ')}</span>` : ''}</div><div class="bd"><h3>${esc(T(p.de, p.tr || p.de))}</h3><p>${esc(T(p.ex, p.exTr || p.ex))}</p><div class="meta" ${cardVid(p) ? 'hidden' : ''}><span>${p.ty === 'video' ? ic('video', 'sm') + ' ' + T('Video', 'Video') : ic('file', 'sm') + ' ' + p.read + ' ' + T('Min. Lesezeit', 'dk okuma')}</span><span>${p.langs.join(' · ')}</span></div></div></article>`).join('')}</div>
+    ${(() => { const used = new Set(posts.map(p => p.video).filter(Boolean)); const extra = posts.filter(p => p.placement === 'card' && p.media && !used.has(p.id)); return extra.length ? `<div class="blog blog2">${extra.map(v => `<article class="post haspl"><div class="cov vcov">${demoVideoPlayer(v)}<span class="tag">${esc(v.cat)}</span></div><div class="bd"><h3>${esc(T(v.de, v.tr || v.de))}</h3><p>${esc(T(v.ex, v.exTr || v.ex))}</p></div></article>`).join('')}</div>` : ''; })()}
   </div></section>
 
   <section class="ws cream" id="w-loc"><div class="in">
