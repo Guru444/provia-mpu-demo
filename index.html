@@ -645,6 +645,41 @@ body.v-live #toasts{right:auto;left:90px}
 @media(max-width:720px){.mpu-app-video-library{margin-top:40px}}
 
 </style>
+<style id="gate-css">
+html.lock body>*:not(#gate){visibility:hidden!important}
+#gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#1c3753,#0c1c2e 70%);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;padding:20px}
+#gate form{width:100%;max-width:360px;background:rgba(255,255,255,.04);border:1px solid rgba(198,161,91,.35);border-radius:16px;padding:32px 28px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#gate h1{font:600 26px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;color:#e3c98f}
+#gate p{margin:0 0 22px;color:#c7d1dc;font-size:14px}
+#gate input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(198,161,91,.45);background:#0c1c2e;color:#fff;font:inherit;outline:none}
+#gate input:focus{border-color:#e3c98f}
+#gate button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#c6a15b;color:#0c1c2e;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#gate button:hover{background:#e3c98f}
+#gate .err{min-height:20px;margin-top:10px;color:#f1a49b;font-size:13px}
+</style>
+<script id="gate-js">
+(function(){
+  var H='dfb1078dfb6087223907fa9cda0c218f51ab33636686747c5f7c74d086e5c8bb',K='mpu_demo_gate';
+  try{if(localStorage.getItem(K)===H)return;}catch(e){}
+  document.documentElement.classList.add('lock');
+  function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+  function build(){
+    var g=document.createElement('div');g.id='gate';
+    g.innerHTML='<form autocomplete="off"><h1>Demo-Zugang</h1><p>Bitte Passwort eingeben · Lütfen şifreyi girin</p><input type="password" aria-label="Passwort" placeholder="Passwort / Şifre" autofocus><button type="submit">Öffnen · Aç</button><div class="err" aria-live="polite"></div></form>';
+    document.body.appendChild(g);
+    var f=g.querySelector('form'),i=g.querySelector('input'),er=g.querySelector('.err');
+    i.focus();
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value)).then(function(b){
+        if(hex(b)===H){try{localStorage.setItem(K,H)}catch(e){}g.remove();document.documentElement.classList.remove('lock');window.dispatchEvent(new Event('resize'));}
+        else{er.textContent='Falsches Passwort · Yanlış şifre';i.value='';i.focus();}
+      });
+    });
+  }
+  if(document.body)build();else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
 </head>
 <body class="v-site">
 <header id="bar"><div class="brand"><b>MUSTER <span>MPU</span></b></div></header>
