@@ -25,7 +25,7 @@ html.lock body>*:not(#gate){visibility:hidden!important}
 <script id="gate-js">
 (function(){
   var H='dfb1078dfb6087223907fa9cda0c218f51ab33636686747c5f7c74d086e5c8bb',K='mpu_demo_gate';
-  try{if(localStorage.getItem(K)===H)return;}catch(e){}
+  try{localStorage.removeItem(K)}catch(e){}
   document.documentElement.classList.add('lock');
   function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
   function build(){
@@ -37,7 +37,7 @@ html.lock body>*:not(#gate){visibility:hidden!important}
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
       crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value)).then(function(b){
-        if(hex(b)===H){try{localStorage.setItem(K,H)}catch(e){}g.remove();document.documentElement.classList.remove('lock');window.dispatchEvent(new Event('resize'));}
+        if(hex(b)===H){g.remove();document.documentElement.classList.remove('lock');window.dispatchEvent(new Event('resize'));}
         else{er.textContent='Falsches Passwort · Yanlış şifre';i.value='';i.focus();}
       });
     });
