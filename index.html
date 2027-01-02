@@ -660,9 +660,18 @@ html.lock body>*:not(#gate){visibility:hidden!important}
 <script id="gate-js">
 (function(){
   var H='e1ec00af88149c3630bcb8602c8fc367e4b162102d569043c0156874f5341c68',K='mpu_demo_gate';
+  /* Ein Angebotslink (#zugang=...&stadt=...) oeffnet die Demo ohne Passwort und mit der Stadt des Kunden.
+     Beides gilt fuer diesen Tab, auch nach dem Neuladen; wer die Adresse direkt aufruft, braucht das Passwort. */
+  var L='e0f35b55a0c55933f184d3de802b82e9c5ba355fbede15339e85b3c189dad195',link=new URLSearchParams(location.hash.slice(1)),token=link.get('zugang');
+  function get(k){try{return sessionStorage.getItem(k)||''}catch(e){return ''}}
+  function set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+  if(token){set('mpu_demo_zugang',token);set('mpu_demo_stadt',(link.get('stadt')||'').trim().slice(0,60));history.replaceState(null,'',location.pathname+location.search);}
+  window.DEMO_STADT=(token?(link.get('stadt')||'').trim().slice(0,60):get('mpu_demo_stadt')).replace(/[<>"'&`\\]/g,'')||'Musterstadt';
+  token=token||get('mpu_demo_zugang');
   try{localStorage.removeItem(K)}catch(e){}
   document.documentElement.classList.add('lock');
   function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+  function open(){var g=document.getElementById('gate');if(g)g.remove();document.documentElement.classList.remove('lock');window.dispatchEvent(new Event('resize'));}
   function build(){
     var g=document.createElement('div');g.id='gate';
     g.innerHTML='<form autocomplete="off"><h1>Demo-Zugang</h1><p>Bitte Passwort eingeben · Lütfen şifreyi girin</p><input type="password" aria-label="Passwort" placeholder="Passwort / Şifre" autofocus><button type="submit">Öffnen · Aç</button><div class="err" aria-live="polite"></div></form>';
@@ -672,12 +681,17 @@ html.lock body>*:not(#gate){visibility:hidden!important}
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
       crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value)).then(function(b){
-        if(hex(b)===H){g.remove();document.documentElement.classList.remove('lock');window.dispatchEvent(new Event('resize'));}
+        if(hex(b)===H)open();
         else{er.textContent='Falsches Passwort · Yanlış şifre';i.value='';i.focus();}
       });
     });
   }
-  if(document.body)build();else document.addEventListener('DOMContentLoaded',build);
+  function start(){if(document.body)build();else document.addEventListener('DOMContentLoaded',build);}
+  if(token)crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)).then(function(b){
+    if(hex(b)!==L)return start();
+    if(document.body)open();else document.addEventListener('DOMContentLoaded',open);
+  });
+  else start();
 })();
 </script>
 </head>
@@ -792,13 +806,13 @@ function seed() {
     check: null, cms: null, tpl: 't1', qsel: 'q1', setTab: 'stages', calSel: null, lawSel: 'c1',
     clientFilter: 'all', q: '', unreadAdmin: 1, unreadApp: 1, bellApp: 2,
     branches: [
-      { id: 'ber', name: 'Berlin-Mitte', addr: 'Beispielstraße 1, Berlin (Demo)', tel: 'Demo-Telefon', head: 'cb' },
-      { id: 'muc', name: 'München', addr: 'Beispielstraße 2, München (Demo)', tel: 'Demo-Telefon', head: 'sd' },
-      { id: 'cgn', name: 'Köln', addr: 'Beispielstraße 3, Köln (Demo)', tel: 'Demo-Telefon', head: 'tr' }
+      { id: 'ber', name: `${DEMO_STADT}-Mitte`, addr: `Beispielstraße 1, ${DEMO_STADT} (Demo)`, tel: 'Demo-Telefon', head: 'cb' },
+      { id: 'muc', name: `${DEMO_STADT}-Nord`, addr: `Beispielstraße 2, ${DEMO_STADT} (Demo)`, tel: 'Demo-Telefon', head: 'sd' },
+      { id: 'cgn', name: `${DEMO_STADT}-Süd`, addr: `Beispielstraße 3, ${DEMO_STADT} (Demo)`, tel: 'Demo-Telefon', head: 'tr' }
     ],
     staff: [
       { id: 'cb', name: 'Dr. Claudia Becker', ini: 'CB', role: 'admin', br: 'ber', de: 'Geschäftsführung · Verkehrspsychologin', tr: 'Yönetim · Trafik psikoloğu', hours: 'Mo–Fr 08:30–17:30' },
-      { id: 'tr', name: 'Thomas Richter', ini: 'TR', role: 'branch', br: 'cgn', de: 'Standortleitung Köln', tr: 'Köln şube müdürü', hours: 'Mo–Fr 09:00–18:00' },
+      { id: 'tr', name: 'Thomas Richter', ini: 'TR', role: 'branch', br: 'cgn', de: `Standortleitung ${DEMO_STADT}-Süd`, tr: `${DEMO_STADT}-Süd şube müdürü`, hours: 'Mo–Fr 09:00–18:00' },
       { id: 'sd', name: 'Selin Demir', ini: 'SD', role: 'counselor', br: 'muc', de: 'MPU-Beraterin (DE/TR)', tr: 'MPU danışmanı (DE/TR)', hours: 'Mo–Do 09:00–17:00' },
       { id: 'jk', name: 'Jonas Keller', ini: 'JK', role: 'office', br: 'ber', de: 'Büro & Terminplanung', tr: 'Ofis ve randevu', hours: 'Mo–Fr 08:00–16:00' },
       { id: 'ml', name: 'Miriam Lang', ini: 'ML', role: 'accounting', br: 'ber', de: 'Buchhaltung', tr: 'Muhasebe', hours: 'Mo–Mi 09:00–15:00' }
@@ -834,30 +848,30 @@ function seed() {
     ],
     docs: [
       { id: 'd1', cid: 'c1', de: 'Personalausweis', tr: 'Kimlik kartı', file: 'Ausweis_Hoffmann.pdf', size: '1,4 MB', date: '12.11.2026', st: 'ok', law: true },
-      { id: 'd2', cid: 'c1', de: 'Strafbefehl Amtsgericht', tr: 'Ceza kararnamesi', file: 'Strafbefehl_AG_Berlin.pdf', size: '2,1 MB', date: '03.12.2026', st: 'ok', law: true },
+      { id: 'd2', cid: 'c1', de: 'Strafbefehl Amtsgericht', tr: 'Ceza kararnamesi', file: 'Strafbefehl_Amtsgericht.pdf', size: '2,1 MB', date: '03.12.2026', st: 'ok', law: true },
       { id: 'd3', cid: 'c1', de: 'Haaranalyse EtG #1', tr: 'Saç analizi EtG #1', file: 'DemoLabor_EtG_Aug2026.pdf', size: '0,6 MB', date: '10.08.2026', st: 'ok', law: false },
       { id: 'd4', cid: 'c1', de: 'Haaranalyse EtG #2', tr: 'Saç analizi EtG #2', file: 'DemoLabor_EtG_Nov2026.pdf', size: '0,7 MB', date: '10.01.2027', st: 'review', law: false, src: 'app' },
       { id: 'd5', cid: 'c1', de: 'Schreiben der Führerscheinstelle', tr: 'Ehliyet dairesi yazısı', file: '', size: '', date: '', st: 'req', law: false },
       { id: 'd6', cid: 'c1', de: 'Lebenslauf / persönliche Angaben', tr: 'Özgeçmiş / kişisel bilgiler', file: '', size: '', date: '', st: 'req', law: false },
       { id: 'd7', cid: 'c2', de: 'Urinscreening #2 (MVZ)', tr: 'İdrar testi #2 (MVZ)', file: 'MVZ_Urin_Dez2026.pdf', size: '0,4 MB', date: '09.01.2027', st: 'review', law: false, src: 'app' },
       { id: 'd8', cid: 'c2', de: 'Personalausweis', tr: 'Kimlik kartı', file: 'Kimlik_Yilmaz.pdf', size: '1,1 MB', date: '20.10.2026', st: 'ok', law: false },
-      { id: 'd9', cid: 'c3', de: 'Fahrerlaubnisakte (Stadt Köln)', tr: 'Ehliyet dosyası (Köln)', file: 'Akte_Krause_Koeln.pdf', size: '6,8 MB', date: '25.10.2026', st: 'ok', law: true },
+      { id: 'd9', cid: 'c3', de: `Fahrerlaubnisakte (Stadt ${DEMO_STADT})`, tr: `Ehliyet dosyası (${DEMO_STADT})`, file: 'Akte_Krause.pdf', size: '6,8 MB', date: '25.10.2026', st: 'ok', law: true },
       { id: 'd10', cid: 'c3', de: 'Auszug Fahreignungsregister', tr: 'Ehliyet sicil dökümü', file: 'FAER_Krause.pdf', size: '0,3 MB', date: '07.09.2026', st: 'ok', law: true }
     ],
     auths: {
-      labo: { name: 'LABO Berlin – Fahrerlaubnisbehörde', ch: 'E-Mail', mail: 'fahrerlaubnis@labo.example', days: 21 },
-      kvr: { name: 'KVR München – Führerscheinstelle', ch: 'Fax', mail: 'fs@kvr.example', days: 28 },
-      koeln: { name: 'Stadt Köln – Führerscheinstelle', ch: 'E-Mail', mail: 'fuehrerschein@stadt-koeln.example', days: 21 }
+      labo: { name: `Fahrerlaubnisbehörde ${DEMO_STADT}`, ch: 'E-Mail', mail: 'fahrerlaubnis@behoerde.example', days: 21 },
+      kvr: { name: `Führerscheinstelle ${DEMO_STADT}`, ch: 'Fax', mail: 'fs@behoerde.example', days: 28 },
+      koeln: { name: `Stadt ${DEMO_STADT} – Führerscheinstelle`, ch: 'E-Mail', mail: 'fuehrerschein@stadt.example', days: 21 }
     },
     akteReq: { c2: '15.12.2026', c3: '04.10.2026' },
     abst: {
-      a1: { cid: 'c1', de: 'EtG-Haaranalyse · 12 Monate', tr: 'EtG saç analizi · 12 ay', done: 7, months: 12, lab: 'Beispiellabor Berlin', tests: [
+      a1: { cid: 'c1', de: 'EtG-Haaranalyse · 12 Monate', tr: 'EtG saç analizi · 12 ay', done: 7, months: 12, lab: `Beispiellabor ${DEMO_STADT}-Mitte`, tests: [
         { de: 'Haaranalyse EtG #1 (3 cm)', tr: 'Saç analizi EtG #1 (3 cm)', date: '04.08.2026', st: 'ok', kind: 'hair' },
         { de: 'Haaranalyse EtG #2 (3 cm)', tr: 'Saç analizi EtG #2 (3 cm)', date: '05.11.2026', st: 'review', kind: 'hair' },
         { de: 'Haaranalyse EtG #3 (3 cm)', tr: 'Saç analizi EtG #3 (3 cm)', date: '04.02.2027', st: 'plan', kind: 'hair' },
         { de: 'Haaranalyse EtG #4 (3 cm)', tr: 'Saç analizi EtG #4 (3 cm)', date: '06.05.2027', st: 'plan', kind: 'hair' }
       ] },
-      a2: { cid: 'c2', de: 'Urinscreening Polytox · 6 Monate', tr: 'Polytox idrar testi · 6 ay', done: 3, months: 6, lab: 'Beispiellabor München', tests: [
+      a2: { cid: 'c2', de: 'Urinscreening Polytox · 6 Monate', tr: 'Polytox idrar testi · 6 ay', done: 3, months: 6, lab: `Beispiellabor ${DEMO_STADT}-Nord`, tests: [
         { de: 'Urinscreening #1 (unangekündigt)', tr: 'İdrar testi #1 (habersiz)', date: '28.10.2026', st: 'ok', kind: 'urine' },
         { de: 'Urinscreening #2 (unangekündigt)', tr: 'İdrar testi #2 (habersiz)', date: '09.01.2027', st: 'review', kind: 'urine' },
         { de: 'Urinscreening #3 (unangekündigt)', tr: 'İdrar testi #3 (habersiz)', date: '', st: 'open', kind: 'urine' },
@@ -880,10 +894,10 @@ function seed() {
         { f: 's', w: 'cb', x: 'Danke, Herr Hoffmann! Wir prüfen den Befund heute. Bitte unterschreiben Sie noch die Vollmacht in der App, dann fordern wir Ihre Führerscheinakte an.', t: '09:10' }
       ],
       c2: [
-        { f: 's', w: 'sd', x: 'Merhaba Ayşe Hanım, KVR München\'e dosya talebinizi 15.12. tarihinde gönderdik.', t: 'Fr, 08.01. · 10:02' },
-        { f: 'c', x: 'Merhaba Selin Hanım, 2. idrar testim geldi ve uygulamaya yükledim. KVR\'den bir dönüş oldu mu?', t: '11:25' }
+        { f: 's', w: 'sd', x: 'Merhaba Ayşe Hanım, ehliyet dairesine dosya talebinizi 15.12. tarihinde gönderdik.', t: 'Fr, 08.01. · 10:02' },
+        { f: 'c', x: 'Merhaba Selin Hanım, 2. idrar testim geldi ve uygulamaya yükledim. Ehliyet dairesinden bir dönüş oldu mu?', t: '11:25' }
       ],
-      c3: [{ f: 's', w: 'tr', x: 'Hallo Herr Krause, die Simulation am Freitag findet vor Ort in Köln statt. Bitte Personalausweis mitbringen.', t: 'Fr, 08.01. · 14:30' }]
+      c3: [{ f: 's', w: 'tr', x: `Hallo Herr Krause, die Simulation am Freitag findet vor Ort in ${DEMO_STADT}-Süd statt. Bitte Personalausweis mitbringen.`, t: 'Fr, 08.01. · 14:30' }]
     },
     tasks: {
       c1: [
@@ -964,7 +978,7 @@ function seed() {
     ],
     social: [
       { d: 0, ch: 'ig', de: 'Karussell: 5 Mythen über die MPU', st: 'pub' },
-      { d: 0, ch: 'li', de: 'Neuer Standort München – Team stellt sich vor', st: 'pub' },
+      { d: 0, ch: 'li', de: `Neuer Standort ${DEMO_STADT}-Nord – Team stellt sich vor`, st: 'pub' },
       { d: 1, ch: 'tt', de: 'Kurzvideo: Was passiert beim Leistungstest?', st: 'plan' },
       { d: 2, ch: 'fb', de: 'Blog: Haaranalyse oder Urinscreening?', st: 'plan' },
       { d: 3, ch: 'ig', de: 'Reel: Ein Tag in der Beratung', st: 'review' },
@@ -976,7 +990,7 @@ function seed() {
       { x: 'Haaranalyse EtG #2 über die App hochgeladen', w: 'Markus Hoffmann', t: '10.01. · 16:12', src: 'app' },
       { x: 'Neue Anfrage über MPU-Check (Website)', w: 'Tobias Schneider', t: '11.01. · 09:12', src: 'web' },
       { x: 'Einzelsitzung #4 dokumentiert, Teilnahmebescheinigung erstellt', w: 'Dr. Claudia Becker', t: '08.01. · 14:22', src: 'admin' },
-      { x: 'Akteneinsicht bei KVR München angefordert', w: 'Selin Demir', t: '15.12. · 10:15', src: 'admin' }
+      { x: `Akteneinsicht bei Führerscheinstelle ${DEMO_STADT} angefordert`, w: 'Selin Demir', t: '15.12. · 10:15', src: 'admin' }
     ],
     cmsNew: 0
   };
@@ -1212,7 +1226,7 @@ function renderSite() {
 
   <section class="cta"><div class="in"><div><h2>${T('Dein Neustart beginnt jetzt.', 'Yeni başlangıcın şimdi başlıyor.')}</h2><p>${T('Lass uns gemeinsam herausfinden, welcher Weg zu dir passt.', 'Sana uygun yolu birlikte bulalım.')}</p></div><button class="btn gold" data-act="checkOpen">${T('MPU-Check starten', 'MPU-Check başlat')}</button></div></section>
   <footer class="foot"><div class="in">
-    <div><div class="wlogo" style="margin-bottom:14px">${logo(44, true)}<div class="wm" style="border-color:rgba(198,161,91,.35)"><b style="color:#fff">MUSTER <span>MPU</span></b><small style="color:#9fb0c3;border-color:rgba(198,161,91,.35)">${T('Digitale MPU-Vorbereitung', 'Dijital MPU hazırlığı')}</small></div></div><p style="max-width:320px;line-height:1.7">${T('Persönliche MPU-Vorbereitung in Berlin, München und Köln – vor Ort und online.', 'Berlin, Münih ve Köln\'de kişisel MPU hazırlığı; yüz yüze ve online.')}</p></div>
+    <div><div class="wlogo" style="margin-bottom:14px">${logo(44, true)}<div class="wm" style="border-color:rgba(198,161,91,.35)"><b style="color:#fff">MUSTER <span>MPU</span></b><small style="color:#9fb0c3;border-color:rgba(198,161,91,.35)">${T('Digitale MPU-Vorbereitung', 'Dijital MPU hazırlığı')}</small></div></div><p style="max-width:320px;line-height:1.7">${T(`Persönliche MPU-Vorbereitung in ${DEMO_STADT} – vor Ort und online.`, `${DEMO_STADT} ve çevresinde kişisel MPU hazırlığı; yüz yüze ve online.`)}</p></div>
     <div><h4>${T('Vorbereitung', 'Hazırlık')}</h4><a>${T('MPU Alkohol', 'Alkol MPU')}</a><a>${T('MPU Drogen', 'Uyuşturucu MPU')}</a><a>${T('MPU Punkte', 'Puan MPU')}</a><a>${T('Abstinenznachweise', 'Abstinans kanıtları')}</a></div>
     <div><h4>${T('Service', 'Hizmet')}</h4><a data-act="checkOpen">MPU-Check</a><a data-act="go" data-v="app">Muster MPU App</a><a data-act="go" data-v="kanzlei">${T('Kanzlei-Zugang', 'Avukat girişi')}</a><a data-act="scrollTo" data-id="w-blog">${T('Ratgeber & Videos', 'Rehber ve videolar')}</a></div>
     <div><h4>${T('Rechtliches', 'Yasal')}</h4><a>Impressum</a><a>${T('Datenschutz (DSGVO)', 'Gizlilik (DSGVO)')}</a><a>${T('Cookie-Einstellungen', 'Çerez ayarları')}</a><a>AGB</a></div>
@@ -1568,14 +1582,14 @@ PAGES.cms = () => pg(T('Website & Inhalte', 'Web sitesi ve içerik'), T('Blog, V
   ${S.posts.map(p => `<tr class="${p.fresh ? 'fl' : ''}"><td><div class="who2"><span style="width:44px;height:34px;border-radius:6px;background:linear-gradient(135deg,${p.c1},${p.c2});flex:none;display:grid;place-items:center;color:#fff">${p.ty === 'video' ? ic('play', 'sm') : ''}</span><div><b>${esc(T(p.de, p.tr || p.de))}</b><small>${esc(p.cat)}${p.media ? ' · ' + esc(p.duration) : ''}</small>${p.media ? `<button class="btn line s" style="margin-top:5px" data-act="demoVideo" data-id="${esc(p.id)}">${ic('play','sm')} ${T('Abspielen','Oynat')}</button>` : ''}</div></div></td><td>${p.ty === 'video' ? 'Video' : 'Blog'}</td><td>${p.langs.map(l => `<span class="chip" style="margin:1px">${l}</span>`).join('')}</td><td><b style="color:${p.seo >= 85 ? 'var(--ok)' : 'var(--warn)'}">${p.seo}</b><span class="note">/100</span></td><td>${p.views.toLocaleString('de-DE')}</td><td><button class="toggle ${p.pub ? 'on' : ''}" data-act="pubToggle" data-id="${p.id}" aria-label="Online"></button></td></tr>`).join('')}
   </tbody></table></div></div>
   <div class="cols eq"><div class="pn"><div class="hd"><h2>${ic('image')} ${T('Medienbibliothek', 'Medya kütüphanesi')}</h2><span class="note">${T('automatisch als WebP komprimiert', 'otomatik WebP sıkıştırma')}</span></div><div class="bd"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${['#13283f,#a8803a', '#1c3753,#0c1c2e', '#7a5a22,#c6a15b', '#2d6aa8,#13283f', '#0c1c2e,#c6a15b', '#a8803a,#f4ecdc', '#1c3753,#2d6aa8', '#13283f,#6b4fa0'].map(g => `<div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,${g})"></div>`).join('')}</div></div></div>
-  <div class="pn"><div class="hd"><h2>${ic('layers')} ${T('Seiten', 'Sayfalar')}</h2></div><div class="bd np">${[['Startseite', 'Ana sayfa'], ['MPU Alkohol', 'Alkol MPU'], ['MPU Drogen & Cannabis', 'Uyuşturucu MPU'], ['Standort Berlin-Mitte', 'Berlin şubesi'], ['FAQ', 'SSS']].map(p => `<div class="row"><div class="tx"><b>${T(p[0], p[1])}</b><small>${T('Zuletzt geändert', 'Son değişiklik')} 08.01.2027</small></div><span class="chip ok">${T('Online', 'Yayında')}</span></div>`).join('')}</div></div></div>`;
+  <div class="pn"><div class="hd"><h2>${ic('layers')} ${T('Seiten', 'Sayfalar')}</h2></div><div class="bd np">${[['Startseite', 'Ana sayfa'], ['MPU Alkohol', 'Alkol MPU'], ['MPU Drogen & Cannabis', 'Uyuşturucu MPU'], [`Standort ${DEMO_STADT}-Mitte`, `${DEMO_STADT}-Mitte şubesi`], ['FAQ', 'SSS']].map(p => `<div class="row"><div class="tx"><b>${T(p[0], p[1])}</b><small>${T('Zuletzt geändert', 'Son değişiklik')} 08.01.2027</small></div><span class="chip ok">${T('Online', 'Yayında')}</span></div>`).join('')}</div></div></div>`;
 
 /* ---- SEO ---- */
 PAGES.seo = () => {
   const wk = [1820, 2010, 2180, 2390, 2460, 2710, 2880, 3150, 3482];
   const mx = Math.max(...wk);
   const gauge = (v, max, good, lab, unit) => { const p = Math.min(1, v / max); const a = Math.PI * (1 - p); const x = 50 + 40 * Math.cos(a), y = 52 - 40 * Math.sin(a); return `<div><svg viewBox="0 0 100 60"><path d="M10 52 A40 40 0 0 1 90 52" stroke="#efeae1" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M10 52 A40 40 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" stroke="${good ? '#2e8b57' : '#b7730f'}" stroke-width="9" fill="none" stroke-linecap="round"/></svg><b>${v}${unit}</b><small>${lab} · <span style="color:var(--ok);font-weight:600">${T('gut', 'iyi')}</span></small></div>`; };
-  const kw = [['mpu vorbereitung berlin', 3, 5], ['mpu alkohol', 6, 3], ['abstinenznachweis haaranalyse', 4, 7], ['mpu beratung köln', 2, 4], ['mpu cannabis', 8, 6], ['mpu hazırlık almanya', 1, 2], ['mpu münchen', 5, 9]];
+  const kw = [[`mpu vorbereitung ${DEMO_STADT.toLowerCase()}`, 3, 5], ['mpu alkohol', 6, 3], ['abstinenznachweis haaranalyse', 4, 7], [`mpu beratung ${DEMO_STADT.toLowerCase()}`, 2, 4], ['mpu cannabis', 8, 6], ['mpu hazırlık almanya', 1, 2], [`mpu ${DEMO_STADT.toLowerCase()}`, 5, 9]];
   return pg(T('SEO & Sichtbarkeit', 'SEO ve görünürlük'), T('Google, Bing und KI-Suche im Blick – Beispieldaten, im Betrieb live aus Search Console & Co.', 'Google, Bing ve yapay zekâ aramaları takipte – örnek veriler, canlıda Search Console vb. kaynaklardan.'), `<button class="btn line s" data-act="toast" data-t="${T('Monatsbericht erstellt', 'Aylık rapor oluşturuldu')}" data-s="${T('PDF an Geschäftsführung gesendet', 'PDF yönetime gönderildi')}">${ic('download', 'sm')} ${T('Monatsbericht', 'Aylık rapor')}</button>`) + `
   <div class="kpis">${kpi(T('Organische Klicks (28 T.)', 'Organik tıklama (28 g.)'), '3.482')}${kpi(T('Impressionen', 'Gösterim'), '96.400')}${kpi(T('Ø Position', 'Ort. sıra'), '7,4')}${kpi(T('Seiten mit Fehlern', 'Hatalı sayfa'), '0', 1)}</div>
   <div class="cols"><div>
@@ -1622,7 +1636,7 @@ SET.pkgs = () => `<div class="cols three">${S.pkgs.map((p, i) => `<div class="pn
   <div class="pn"><div class="hd"><h2>${ic('alert')} ${T('Stornoregel', 'İptal kuralı')}</h2></div><div class="bd"><div class="frow" style="margin-top:0;max-width:520px"><div><label class="l" for="ch">${T('Kostenfrei bis (Std. vorher)', 'Ücretsiz (saat önce)')}</label><input class="f" id="ch" type="number" data-in="cancelH" value="${S.cancel.h}"></div><div><label class="l" for="cf">${T('Gebühr danach (€)', 'Sonrası ücret (€)')}</label><input class="f" id="cf" type="number" data-in="cancelF" value="${S.cancel.fee}"></div></div><p class="note">${T('Beispielpreise. Gilt automatisch für App-Absagen und erscheint in den AGB.', 'Örnek fiyatlar. Uygulamadan iptallerde otomatik uygulanır.')}</p></div></div>`;
 SET.tpl = () => {
   const t = S.tpls[S.tpl], c = cl('c1'), a = S.auths[c.auth], b = S.branches[0];
-  const vars = { KUNDE_NAME: c.name, KUNDE_VORNAME: c.name.split(' ')[0], KUNDE_GEBURTSDATUM: c.born, AKTENZEICHEN: c.no, BEHOERDE: a.name, BERATER_NAME: st(c.staff).name, STANDORT_ADRESSE: 'Muster MPU · ' + b.addr, STANDORT_EMAIL: 'berlin@muster-mpu.example', TERMIN_TITEL: 'Einzelberatung #5', TERMIN_DATUM: '14.01.2027', TERMIN_ZEIT: '10:00' };
+  const vars = { KUNDE_NAME: c.name, KUNDE_VORNAME: c.name.split(' ')[0], KUNDE_GEBURTSDATUM: c.born, AKTENZEICHEN: c.no, BEHOERDE: a.name, BERATER_NAME: st(c.staff).name, STANDORT_ADRESSE: 'Muster MPU · ' + b.addr, STANDORT_EMAIL: 'standort@muster-mpu.example', TERMIN_TITEL: 'Einzelberatung #5', TERMIN_DATUM: '14.01.2027', TERMIN_ZEIT: '10:00' };
   const prev = esc(t.body).replace(/\{([A-Z_]+)\}/g, (m, k) => vars[k] ? `<mark>${esc(vars[k])}</mark>` : m);
   return `<div class="cols eq"><div class="pn"><div class="hd" style="flex-wrap:wrap"><div class="seg">${Object.keys(S.tpls).map(k => `<button class="${S.tpl === k ? 'on' : ''}" data-act="tplSel" data-k="${k}">${T(S.tpls[k].de, S.tpls[k].tr)}</button>`).join('')}</div></div><div class="bd"><label class="l">${T('Platzhalter einfügen', 'Değişken ekle')}</label><div class="vars">${Object.keys(vars).map(k => `<button data-act="tplVar" data-k="${k}">{${k}}</button>`).join('')}</div><textarea class="f" id="tpl-body" data-in="tplBody" style="min-height:340px;margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px">${esc(t.body)}</textarea></div></div>
   <div><div class="note" style="margin-bottom:8px">${T('Vorschau mit Akte', 'Önizleme dosyası')}: ${c.name}</div><div class="letter" id="tpl-prev">${prev}</div></div></div>`;
